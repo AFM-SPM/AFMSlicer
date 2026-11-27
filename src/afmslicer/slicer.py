@@ -285,30 +285,6 @@ def segment_slices(
     return array
 
 
-def calculate_region_properties(array: npt.NDArray[np.int32], spacing: float) -> Any:
-    """
-    Calculate the region properties on a segmented array.
-
-    The arrays can be either individual slices from a three-dimensional image or the full three-dimensional array
-    itself. If the later then the resulting attribute ``area`` will be a "volume". By including the ``spacing``
-    argument, which should be the ``pixel_to_nm_scaling`` attribute of the ``AFMSlicer`` object the area/volume is
-    in the actual units measured rather than pixels.
-
-    Parameters
-    ----------
-    array : npt.NDArray
-        Array of labelled regions.
-    spacing : float
-        Pixel to nm scaling.
-
-    Returns
-    -------
-    list[RegionProperties]
-        A list of ``RegionProperties``.
-    """
-    return regionprops(array.astype(np.int8), spacing=spacing)
-
-
 def region_properties_by_slices(
     array: npt.NDArray[np.int32], spacing: float
 ) -> list[Any]:

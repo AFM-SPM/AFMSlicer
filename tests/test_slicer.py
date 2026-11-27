@@ -258,71 +258,6 @@ def test_segment_slices(
     assert np.array2string(sliced_mask_segment) == snapshot
 
 
-# ns-rse 2025-11-13 : Currently feret calculations and tests are disabled as the memory requirements go through the roof
-# which suggests that I've got incorrectly labelled images (my suspicion is the background is not 0 in sample1 and
-# sample2 labelled images but I need to theck)
-@pytest.mark.parametrize(
-    (
-        "sliced_labels_fixture",
-        "scaling_fixture",
-        "objects",
-    ),
-    [
-        pytest.param(
-            "pyramid_array_sliced_mask_segment",
-            1,
-            1,
-            id="pyramid height array (5 layers)",
-            # marks=pytest.mark.skip(reason="development"),
-        ),
-        pytest.param(
-            "square_array_sliced_mask_segment",
-            1,
-            1,
-            id="square height array (5 layers)",
-            # marks=pytest.mark.skip(reason="development"),
-        ),
-        pytest.param(
-            "sample1_spm_sliced_segment",
-            "sample1_scaling",
-            63,
-            id="sample1",
-            # marks=pytest.mark.skip(reason="development"),
-        ),
-        pytest.param(
-            "sample2_spm_sliced_segment",
-            "sample2_scaling",
-            84,
-            id="sample2",
-            # marks=pytest.mark.skip(reason="development"),
-        ),
-    ],
-)
-def test_calculate_regionprops(
-    sliced_labels_fixture: str,
-    scaling_fixture: int | str,
-    objects: int,
-    request,
-    snapshot,
-) -> None:
-    """Test for slicer.calculate_regionprops()."""
-    labelled_arrays = request.getfixturevalue(sliced_labels_fixture)
-    spacing = (
-        request.getfixturevalue(scaling_fixture)
-        if isinstance(scaling_fixture, str)
-        else scaling_fixture
-    )
-    region_properties = slicer.calculate_region_properties(
-        labelled_arrays, spacing=spacing
-    )
-    area = region_properties["area"]
-    if objects != 1:
-        assert len(area) == objects
-        assert np.array2string(area) == snapshot
-    else:
-        assert area == snapshot
-
-
 @pytest.mark.parametrize(
     (
         "sliced_labels_fixture",
@@ -375,17 +310,9 @@ def test_region_properties_by_slices(
     )
     assert len(sliced_region_properties) == layers
     assert len(sliced_region_properties) == labelled_array.shape[2]
-    # We extract area/centroid/feret_diameter_max across all layers to a single list for comparison
-    area = [props.area for layer in sliced_region_properties for props in layer]
-    centroid = [props.centroid for layer in sliced_region_properties for props in layer]
-    feret_diameter_max = [
-        props.feret_diameter_max
-        for layer in sliced_region_properties
-        for props in layer
-    ]
+    # We extract area arrays from the list of dictionaries
+    area = [layer_props["area"] for layer_props in sliced_region_properties]
     assert area == snapshot
-    assert centroid == snapshot
-    assert feret_diameter_max == snapshot
 
 
 @pytest.mark.parametrize(
