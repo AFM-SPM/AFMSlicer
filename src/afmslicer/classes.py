@@ -128,10 +128,12 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         """
         Set attributes for the ``AFMSlice`` class on instantiation.
         """
-        self.slices = 255 if self.slices is None else self.slices
         # If no config is supplied we load the default
         if self.config is None:
             self.config = get_data(package="afmslicer", resource="default_config.yaml")
+        self.slices = (
+            self.config["slicing"]["slices"] if self.slices is None else self.slices
+        )
         if self.image is not None:
             self.min_height = (
                 np.min(self.image) if self.min_height is None else self.min_height
