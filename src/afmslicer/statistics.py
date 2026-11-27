@@ -111,7 +111,7 @@ def volume_by_layer(
 
 def create_statistics_dictionary(
     sliced_region_properties: list[list[Any]],
-) -> dict[int, dict[int, Any]]:
+) -> pd.DataFrame:
     """
     Extract statistics of objects from each layer.
 
@@ -123,16 +123,16 @@ def create_statistics_dictionary(
 
     Returns
     -------
-    dict[int, dict[int, Any]]
-        Dictionary of statistics, top-level is the layer/slice through the image, and nested within are statistics for
-        each pore.
+    pd.DataFrame
+        Dataframe of the area of objects in each layer. Index is layer with columns ``label`` and ``area``.
     """
     statistics = {}
     for layer, slice_properties in enumerate(sliced_region_properties):
-        statistics[layer] = {}
-        for pore, props in enumerate(slice_properties):
-            statistics[layer][pore] = {"area": props.area}
-    return statistics
+        statistics[layer] = pd.DataFrame(
+            slice_properties, index=[[layer] * len(slice_properties["area"])]
+        )
+        statistics[layer].index.name = "layer"
+    return pd.concat(statistics.values())
 
 
 def calculate_pdf(

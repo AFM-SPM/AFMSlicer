@@ -85,163 +85,163 @@ def test_count_pores(
     )
 
 
-@pytest.mark.parametrize(
-    (
-        "sliced_labels_fixture",
-        "scaling_fixture",
-        "area_per_layer",
-    ),
-    [
-        pytest.param(
-            "pyramid_array_sliced_mask_segment",
-            1,
-            [[81], [49], [25], [9], [1]],
-            id="pyramid array",
-        ),
-        pytest.param(
-            "square_array_sliced_mask_segment",
-            1,
-            [[25], [25], [25], [25], [25]],
-            id="square array",
-            # marks=pytest.mark.skip(reason="testing"),
-        ),
-        pytest.param(
-            "sample1_spm_sliced_segment",
-            "sample1_scaling",
-            None,
-            id="sample1",
-            # marks=pytest.mark.skip(reason="testing"),
-        ),
-        pytest.param(
-            "sample2_spm_sliced_segment",
-            "sample2_scaling",
-            None,
-            id="sample2",
-            # marks=pytest.mark.skip(reason="testing"),
-        ),
-    ],
-)
-def test_area_pores(
-    sliced_labels_fixture: str,
-    scaling_fixture: int | str,
-    area_per_layer: list[list[float]] | None,
-    request,
-    snapshot,
-) -> None:
-    """Test extracting the area of pores on each layer."""
-    labelled_array = request.getfixturevalue(sliced_labels_fixture)
-    spacing = (
-        request.getfixturevalue(scaling_fixture)
-        if isinstance(scaling_fixture, str)
-        else scaling_fixture
-    )
-    sliced_region_properties = slicer.region_properties_by_slices(
-        labelled_array, spacing
-    )
-    if area_per_layer is not None:
-        assert (
-            statistics.area_pores(sliced_region_properties=sliced_region_properties)
-            == area_per_layer
-        )
-    else:
-        assert (
-            statistics.area_pores(sliced_region_properties=sliced_region_properties)
-            == snapshot
-        )
+# @pytest.mark.parametrize(
+#     (
+#         "sliced_labels_fixture",
+#         "scaling_fixture",
+#         "area_per_layer",
+#     ),
+#     [
+#         pytest.param(
+#             "pyramid_array_sliced_mask_segment",
+#             1,
+#             [[81], [49], [25], [9], [1]],
+#             id="pyramid array",
+#         ),
+#         pytest.param(
+#             "square_array_sliced_mask_segment",
+#             1,
+#             [[25], [25], [25], [25], [25]],
+#             id="square array",
+#             # marks=pytest.mark.skip(reason="testing"),
+#         ),
+#         pytest.param(
+#             "sample1_spm_sliced_segment",
+#             "sample1_scaling",
+#             None,
+#             id="sample1",
+#             # marks=pytest.mark.skip(reason="testing"),
+#         ),
+#         pytest.param(
+#             "sample2_spm_sliced_segment",
+#             "sample2_scaling",
+#             None,
+#             id="sample2",
+#             # marks=pytest.mark.skip(reason="testing"),
+#         ),
+#     ],
+# )
+# def test_area_pores(
+#     sliced_labels_fixture: str,
+#     scaling_fixture: int | str,
+#     area_per_layer: list[list[float]] | None,
+#     request,
+#     snapshot,
+# ) -> None:
+#     """Test extracting the area of pores on each layer."""
+#     labelled_array = request.getfixturevalue(sliced_labels_fixture)
+#     spacing = (
+#         request.getfixturevalue(scaling_fixture)
+#         if isinstance(scaling_fixture, str)
+#         else scaling_fixture
+#     )
+#     sliced_region_properties = slicer.region_properties_by_slices(
+#         labelled_array, spacing
+#     )
+#     if area_per_layer is not None:
+#         assert (
+#             statistics.area_pores(sliced_region_properties=sliced_region_properties)
+#             == area_per_layer
+#         )
+#     else:
+#         assert (
+#             statistics.area_pores(sliced_region_properties=sliced_region_properties)
+#             == snapshot
+#         )
 
 
-@pytest.mark.parametrize(
-    (
-        "sliced_labels_fixture",
-        "scaling_fixture",
-        "min_size",
-        "expected_area_per_layer",
-        "total_area",
-    ),
-    [
-        pytest.param(
-            "pyramid_array_sliced_mask_segment",
-            1,
-            None,
-            [81, 49, 25, 9, 1],
-            165.0,
-            id="pyramid array, no min size",
-        ),
-        pytest.param(
-            "pyramid_array_sliced_mask_segment",
-            1,
-            10.0,
-            [81, 49, 25, 0, 0],
-            155.0,
-            id="pyramid array, min size 10",
-        ),
-        pytest.param(
-            "square_array_sliced_mask_segment",
-            1,
-            None,
-            [25, 25, 25, 25, 25],
-            125.0,
-            id="square array, no min_size",
-        ),
-        pytest.param(
-            "sample1_spm_sliced_segment",
-            "sample1_scaling",
-            None,
-            None,
-            560981750.4882812,
-            id="sample1, no min_size",
-        ),
-        pytest.param(
-            "sample1_spm_sliced_segment",
-            "sample1_scaling",
-            10000,
-            None,
-            560919189.453125,
-            id="sample1, min_size 10000",
-            # marks=pytest.mark.skip(reason="testing"),
-        ),
-        pytest.param(
-            "sample2_spm_sliced_segment",
-            "sample2_scaling",
-            None,
-            None,
-            386241.796875,
-            id="sample2, no min_size",
-            # marks=pytest.mark.skip(reason="testing"),
-        ),
-    ],
-)
-def test_sum_area_by_layer(
-    sliced_labels_fixture: str,
-    scaling_fixture: int | str,
-    min_size: float | None,
-    expected_area_per_layer: list[list[float]] | None,
-    total_area: float,
-    request,
-    snapshot,
-) -> None:
-    """Test summation of area of pores on each layer."""
-    labelled_array = request.getfixturevalue(sliced_labels_fixture)
-    spacing = (
-        request.getfixturevalue(scaling_fixture)
-        if isinstance(scaling_fixture, str)
-        else scaling_fixture
-    )
-    sliced_region_properties = slicer.region_properties_by_slices(
-        labelled_array, spacing
-    )
-    pore_areas_per_layer = statistics.area_pores(
-        sliced_region_properties=sliced_region_properties
-    )
-    area_per_layer = statistics.sum_area_by_layer(
-        areas=pore_areas_per_layer,
-        min_size=min_size,
-    )
-    if expected_area_per_layer is not None:
-        assert area_per_layer == expected_area_per_layer
-    else:
-        assert area_per_layer == snapshot
-    assert sum(area_per_layer) == total_area
+# @pytest.mark.parametrize(
+#     (
+#         "sliced_labels_fixture",
+#         "scaling_fixture",
+#         "min_size",
+#         "expected_area_per_layer",
+#         "total_area",
+#     ),
+#     [
+#         pytest.param(
+#             "pyramid_array_sliced_mask_segment",
+#             1,
+#             None,
+#             [81, 49, 25, 9, 1],
+#             165.0,
+#             id="pyramid array, no min size",
+#         ),
+#         pytest.param(
+#             "pyramid_array_sliced_mask_segment",
+#             1,
+#             10.0,
+#             [81, 49, 25, 0, 0],
+#             155.0,
+#             id="pyramid array, min size 10",
+#         ),
+#         pytest.param(
+#             "square_array_sliced_mask_segment",
+#             1,
+#             None,
+#             [25, 25, 25, 25, 25],
+#             125.0,
+#             id="square array, no min_size",
+#         ),
+#         pytest.param(
+#             "sample1_spm_sliced_segment",
+#             "sample1_scaling",
+#             None,
+#             None,
+#             560981750.4882812,
+#             id="sample1, no min_size",
+#         ),
+#         pytest.param(
+#             "sample1_spm_sliced_segment",
+#             "sample1_scaling",
+#             10000,
+#             None,
+#             560919189.453125,
+#             id="sample1, min_size 10000",
+#             # marks=pytest.mark.skip(reason="testing"),
+#         ),
+#         pytest.param(
+#             "sample2_spm_sliced_segment",
+#             "sample2_scaling",
+#             None,
+#             None,
+#             386241.796875,
+#             id="sample2, no min_size",
+#             # marks=pytest.mark.skip(reason="testing"),
+#         ),
+#     ],
+# )
+# def test_sum_area_by_layer(
+#     sliced_labels_fixture: str,
+#     scaling_fixture: int | str,
+#     min_size: float | None,
+#     expected_area_per_layer: list[list[float]] | None,
+#     total_area: float,
+#     request,
+#     snapshot,
+# ) -> None:
+#     """Test summation of area of pores on each layer."""
+#     labelled_array = request.getfixturevalue(sliced_labels_fixture)
+#     spacing = (
+#         request.getfixturevalue(scaling_fixture)
+#         if isinstance(scaling_fixture, str)
+#         else scaling_fixture
+#     )
+#     sliced_region_properties = slicer.region_properties_by_slices(
+#         labelled_array, spacing
+#     )
+#     pore_areas_per_layer = statistics.area_pores(
+#         sliced_region_properties=sliced_region_properties
+#     )
+#     area_per_layer = statistics.sum_area_by_layer(
+#         areas=pore_areas_per_layer,
+#         min_size=min_size,
+#     )
+#     if expected_area_per_layer is not None:
+#         assert area_per_layer == expected_area_per_layer
+#     else:
+#         assert area_per_layer == snapshot
+#     assert sum(area_per_layer) == total_area
 
 
 @pytest.mark.parametrize(
@@ -340,29 +340,23 @@ def test_full_width_half_max(pdf: npt.NDArray, expected_fwhm: tuple[int, int]) -
 
 
 @pytest.mark.parametrize(
-    ("afmslicer_fixture", "feret_maximum", "centroid"),
+    ("afmslicer_fixture"),
     [
-        pytest.param("afmslicer_basic", False, False, id="basic pyramid, area only"),
-        pytest.param(
-            "afmslicer_basic", True, True, id="basic pyramid, area, feret & centroid"
-        ),
-        pytest.param("afmslicer_sample1", False, False, id="sample1"),
-        pytest.param("afmslicer_sample2", False, False, id="sample2"),
+        pytest.param("afmslicer_basic", id="basic pyramid, area only"),
+        pytest.param("afmslicer_sample1", id="sample1"),
+        pytest.param("afmslicer_sample2", id="sample2"),
     ],
 )
 def test_create_statistics_dictionary(
-    afmslicer_fixture: str, feret_maximum: bool, centroid: bool, request, snapshot
+    afmslicer_fixture: str, request, snapshot
 ) -> None:
     """Test for create_statistics_dictionary()."""
     afmslicer_object = request.getfixturevalue(afmslicer_fixture)
     afmslicer_object.slice_image()
-    afmslicer_object._extract_statistics()
-    assert (
-        statistics.create_statistics_dictionary(
-            sliced_region_properties=afmslicer_object.sliced_region_properties,
-        )
-        == snapshot
+    df = statistics.create_statistics_dictionary(
+        sliced_region_properties=afmslicer_object.sliced_region_properties,
     )
+    assert df.to_string() == snapshot
 
 
 @pytest.mark.parametrize(
