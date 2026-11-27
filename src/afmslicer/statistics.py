@@ -43,7 +43,7 @@ def area_pores(sliced_region_properties: list[list[Any]]) -> list[list[float]]:
         A list with the same length as the number of layers, each item is a list of the area of objects within that
         layer.
     """
-    return [[props.area for props in layer] for layer in sliced_region_properties]
+    return [layer["area"] for layer in sliced_region_properties]
 
 
 def sum_area_by_layer(

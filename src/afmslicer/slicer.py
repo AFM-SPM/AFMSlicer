@@ -297,30 +297,33 @@ def region_properties_by_slices(
         Three-dimensional sliced and labelled array.
     spacing : float
         Pixel to nanometer scaling.
+    properties : list[str], optional
+        List of properties to calculate (see `Scikit Image Region Properties Note
+    <https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops>_`). Should include
+    ``label`` and defaults to ``['label', 'area']``.
+
 
     Returns
     -------
-    dict[int, Any]
-        Dictionary of ``regionprops`` calculated using skimage.
+    list[dict[str, npt.NDArray]]
+        List of dictionaries from ``regionprops_tables()`` calculated using skimage.
     """
-
+    properties = ["label", "area"] if properties is None else properties
     slice_properties = []
     for layer in range(array.shape[2]):
         slice_properties.append(
-            regionprops(array[:, :, layer].astype(np.int32), spacing=spacing)
+            measure.regionprops_table(
+                array[:, :, layer].astype(np.int32),
+                properties=properties,
+                spacing=spacing,
+            )
         )
     return slice_properties
 
 
-# def classify_pores(thresholds: dict) -> npt.NDArray:
-#     """
-#     Classify pores based on size.
-#     """
-
-
 def mask_small_artefacts(
     labelled_array: npt.NDArray[np.int32],
-    properties: dict[int, Any],
+    properties: dict[str, npt.NDArray],
     minimum_size: float,
 ) -> npt.NDArray[np.int32]:
     """
