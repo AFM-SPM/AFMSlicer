@@ -224,7 +224,6 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         )
         logger.debug(f"[{self.filename}] : Region properties calculated")
         # Remove small objects
-        self.config["slicing"]["minimum_size"] = 0
         if self.config["slicing"]["minimum_size"] > 0:
             self.sliced_segments_clean = slicer.mask_small_artefacts_all_layers(
                 labelled_array=self.sliced_segments,
