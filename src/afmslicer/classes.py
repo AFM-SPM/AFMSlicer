@@ -115,8 +115,6 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
     area_by_layer: list[list[float]] | None = None
     cumulative_area_by_layer: list[pd.DataFrame] | None = None
     hcfa: pd.DataFrame | None = None
-    centroid_by_layer: list[list[tuple[float, float]]] | None = None
-    feret_maximum_by_layer: list[list[float]] | None = None
     pores_per_layer_mean: float | None = None
     pores_per_layer_std: float | None = None
     layer_max_pores: int | None = None
@@ -337,25 +335,12 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
                 log=True,
                 grid=self.config["plotting"]["grid"],
             )
-        # Centroid
-        if self.config["slicing"]["centroid"]:
-            self.centroid_by_layer = statistics.centroid_pores(
-                sliced_region_properties=self.sliced_region_properties
-            )
-        # Feret Maximum
-        if self.config["slicing"]["feret_maximum"]:
-            self.feret_maximum_by_layer = statistics.feret_diameter_maximum_pores(
-                sliced_region_properties=self.sliced_region_properties
-            )
-        self._extract_statistics()
 
     def _extract_statistics(self) -> None:
         """Extract statistics from the ``sliced_region_properties`` attribute."""
         try:
             stats = statistics.create_statistics_dictionary(
                 sliced_region_properties=self.sliced_region_properties,
-                feret_maximum=self.config["slicing"]["feret_maximum"],
-                centroid=self.config["slicing"]["centroid"],
             )
             self.statistics = io.dict_to_df(data=stats)
         except AttributeError:

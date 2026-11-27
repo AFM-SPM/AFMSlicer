@@ -109,53 +109,8 @@ def volume_by_layer(
     return np.asarray(areas) * scale
 
 
-def centroid_pores(
-    sliced_region_properties: list[list[Any]],
-) -> list[list[tuple[float, float]]]:
-    """
-    Extract centroid of objects in each layer.
-
-    Parameters
-    ----------
-    sliced_region_properties : list[Any]
-        A list (one for each layer) of lists which contain the ``region_props`` for each object within that layer.
-
-    Returns
-    -------
-    list[list[float]]
-        A list with the same length as the number of layers, each item is a list of the centroid of objects within that
-        layer.
-    """
-    return [[props.centroid for props in layer] for layer in sliced_region_properties]
-
-
-def feret_diameter_maximum_pores(
-    sliced_region_properties: list[list[Any]],
-) -> list[list[float]]:
-    """
-    Extract the maximum feret diameter of objects in each layer.
-
-    Parameters
-    ----------
-    sliced_region_properties : list[Any]
-        A list (one for each layer) of lists which contain the ``region_props`` for each object within that layer.
-
-    Returns
-    -------
-    list[list[float]]
-        A list with the same length as the number of layers, each item is a list of the maximum feret diameter of
-        objects within that layer.
-    """
-    return [
-        [props.feret_diameter_max for props in layer]
-        for layer in sliced_region_properties
-    ]
-
-
 def create_statistics_dictionary(
     sliced_region_properties: list[list[Any]],
-    feret_maximum: bool = False,
-    centroid: bool = False,
 ) -> dict[int, dict[int, Any]]:
     """
     Extract statistics of objects from each layer.
@@ -165,10 +120,6 @@ def create_statistics_dictionary(
     sliced_region_properties : list[list[Any]]
         List of lists of region properties, the top level is layer, the nesting within it is each of the objects within
         the layer.
-    feret_maximum : bool
-        Whether to extract the maximum feret distance.
-    centroid : bool
-        Whether to extract the centroid coordinates of the region.
 
     Returns
     -------
@@ -181,10 +132,6 @@ def create_statistics_dictionary(
         statistics[layer] = {}
         for pore, props in enumerate(slice_properties):
             statistics[layer][pore] = {"area": props.area}
-            if feret_maximum:
-                statistics[layer][pore]["feret_diameter_max"] = props.feret_diameter_max
-            if centroid:
-                statistics[layer][pore]["centroid"] = props.centroid
     return statistics
 
 
