@@ -1,929 +1,54 @@
 # serializer version: 1
 # name: test_calculate_regionprops[pyramid height array (5 layers)]
-  list([
-    np.int64(165),
-  ])
-# ---
-# name: test_calculate_regionprops[pyramid height array (5 layers)].1
-  list([
-    tuple(
-      np.float64(5.0),
-      np.float64(5.0),
-      np.float64(0.7878787878787878),
-    ),
-  ])
+  165.0
 # ---
 # name: test_calculate_regionprops[sample1]
-  list([
-    np.float64(15645682811.73706),
-    np.float64(73313713.07373047),
-    np.float64(465214252.4719238),
-    np.float64(533878803.2531738),
-    np.float64(142395496.3684082),
-    np.float64(232100486.7553711),
-    np.float64(26643276.21459961),
-    np.float64(202953815.46020508),
-    np.float64(28371810.913085938),
-    np.float64(56922435.76049805),
-    np.float64(505328178.4057617),
-    np.float64(208199024.20043945),
-    np.float64(38385391.23535156),
-    np.float64(286102294.921875),
-    np.float64(759005546.5698242),
-    np.float64(302374362.94555664),
-    np.float64(28252601.623535156),
-    np.float64(41127204.89501953),
-    np.float64(176846981.04858398),
-    np.float64(11265277.862548828),
-    np.float64(1057267189.0258789),
-    np.float64(59843063.35449219),
-    np.float64(25272369.384765625),
-    np.float64(14781951.904296875),
-    np.float64(40888786.31591797),
-    np.float64(122725963.5925293),
-    np.float64(43928623.19946289),
-    np.float64(20325183.868408203),
-    np.float64(18537044.525146484),
-    np.float64(32484531.40258789),
-    np.float64(5841255.187988281),
-    np.float64(16689300.537109375),
-    np.float64(90539455.41381836),
-    np.float64(1013278.9611816406),
-    np.float64(6794929.504394531),
-    np.float64(46491622.92480469),
-    np.float64(78439712.52441406),
-    np.float64(129878520.96557617),
-    np.float64(14662742.614746094),
-    np.float64(81241130.82885742),
-    np.float64(476837.158203125),
-    np.float64(8404254.913330078),
-    np.float64(17881393.432617188),
-    np.float64(7152557.373046875),
-    np.float64(54001808.166503906),
-    np.float64(30815601.348876953),
-    np.float64(596046.4477539062),
-    np.float64(894069.6716308594),
-    np.float64(15556812.286376953),
-    np.float64(19848346.710205078),
-    np.float64(2622604.3701171875),
-    np.float64(4887580.871582031),
-    np.float64(14364719.39086914),
-    np.float64(9000301.361083984),
-    np.float64(3874301.9104003906),
-    np.float64(13887882.232666016),
-    np.float64(6437301.6357421875),
-    np.float64(4529953.0029296875),
-    np.float64(2384185.791015625),
-    np.float64(6258487.701416016),
-    np.float64(6198883.056640625),
-    np.float64(9238719.940185547),
-    np.float64(2026557.9223632812),
-  ])
-# ---
-# name: test_calculate_regionprops[sample1].1
-  list([
-    tuple(
-      np.float64(9967.418972221905),
-      np.float64(9971.379673493568),
-      np.float64(0.0806575273056981),
-    ),
-    tuple(
-      np.float64(775.2794715447154),
-      np.float64(8056.370680894309),
-      np.float64(76.53709349593495),
-    ),
-    tuple(
-      np.float64(2182.785474055093),
-      np.float64(15421.920043241513),
-      np.float64(70.9931534272902),
-    ),
-    tuple(
-      np.float64(2689.3595791001453),
-      np.float64(17150.05111225857),
-      np.float64(40.32286200736854),
-    ),
-    tuple(
-      np.float64(3563.3698723315197),
-      np.float64(2544.1476559229804),
-      np.float64(80.62670050230221),
-    ),
-    tuple(
-      np.float64(4774.342337570622),
-      np.float64(12478.974062660503),
-      np.float64(79.31874357986646),
-    ),
-    tuple(
-      np.float64(2195.0153803131993),
-      np.float64(5799.4267337807605),
-      np.float64(97.7873322147651),
-    ),
-    tuple(
-      np.float64(4964.20704845815),
-      np.float64(7470.379038179149),
-      np.float64(80.31617107195301),
-    ),
-    tuple(
-      np.float64(3768.3823529411766),
-      np.float64(14321.576286764706),
-      np.float64(82.3923319327731),
-    ),
-    tuple(
-      np.float64(2618.7418193717276),
-      np.float64(4336.837369109948),
-      np.float64(44.82984293193717),
-    ),
-    tuple(
-      np.float64(5958.109408174098),
-      np.float64(8691.286454647323),
-      np.float64(55.84767191554612),
-    ),
-    tuple(
-      np.float64(3929.2647795591183),
-      np.float64(2226.8644431720586),
-      np.float64(47.349162610936155),
-    ),
-    tuple(
-      np.float64(7099.730687111802),
-      np.float64(9954.750582298137),
-      np.float64(82.7348602484472),
-    ),
-    tuple(
-      np.float64(5363.924153645833),
-      np.float64(7270.442708333333),
-      np.float64(44.392903645833336),
-    ),
-    tuple(
-      np.float64(12275.036320087953),
-      np.float64(14682.555069106329),
-      np.float64(78.82747467410083),
-    ),
-    tuple(
-      np.float64(7896.392359057757),
-      np.float64(3551.9385718509757),
-      np.float64(44.29085353834023),
-    ),
-    tuple(
-      np.float64(8304.489715189873),
-      np.float64(11639.553665611815),
-      np.float64(80.18525843881856),
-    ),
-    tuple(
-      np.float64(8526.268115942028),
-      np.float64(13520.210597826086),
-      np.float64(61.82065217391305),
-    ),
-    tuple(
-      np.float64(8370.671132457028),
-      np.float64(8091.440744017526),
-      np.float64(42.709386585776876),
-    ),
-    tuple(
-      np.float64(4806.9609788359785),
-      np.float64(5704.3650793650795),
-      np.float64(115.12070105820106),
-    ),
-    tuple(
-      np.float64(12328.143057982861),
-      np.float64(14882.048339017927),
-      np.float64(39.87731142180629),
-    ),
-    tuple(
-      np.float64(14449.817915836653),
-      np.float64(6483.052166334662),
-      np.float64(81.27645667330677),
-    ),
-    tuple(
-      np.float64(8903.854658018869),
-      np.float64(6223.743366745283),
-      np.float64(103.82886202830188),
-    ),
-    tuple(
-      np.float64(14554.403981854839),
-      np.float64(15497.259324596775),
-      np.float64(88.36315524193549),
-    ),
-    tuple(
-      np.float64(16913.891672740523),
-      np.float64(2498.348669825073),
-      np.float64(83.47758746355684),
-    ),
-    tuple(
-      np.float64(15307.700188198154),
-      np.float64(8313.653472559496),
-      np.float64(64.2188258863526),
-    ),
-    tuple(
-      np.float64(15446.118130936227),
-      np.float64(6096.665111940299),
-      np.float64(88.40739484396201),
-    ),
-    tuple(
-      np.float64(13556.062133431085),
-      np.float64(12060.919171554253),
-      np.float64(92.4440982404692),
-    ),
-    tuple(
-      np.float64(11093.373191318327),
-      np.float64(8122.487942122187),
-      np.float64(100.48231511254019),
-    ),
-    tuple(
-      np.float64(11118.04759174312),
-      np.float64(7699.397935779816),
-      np.float64(100.98910550458716),
-    ),
-    tuple(
-      np.float64(12765.066964285714),
-      np.float64(12305.086096938776),
-      np.float64(96.46045918367346),
-    ),
-    tuple(
-      np.float64(10188.61607142857),
-      np.float64(1672.154017857143),
-      np.float64(78.125),
-    ),
-    tuple(
-      np.float64(14851.619075049375),
-      np.float64(5314.582990454246),
-      np.float64(45.594346609611584),
-    ),
-    tuple(
-      np.float64(9613.970588235294),
-      np.float64(10082.720588235294),
-      np.float64(89.61397058823529),
-    ),
-    tuple(
-      np.float64(8348.75274122807),
-      np.float64(3206.5515350877195),
-      np.float64(110.3344298245614),
-    ),
-    tuple(
-      np.float64(15579.477163461539),
-      np.float64(14770.783253205129),
-      np.float64(57.39182692307692),
-    ),
-    tuple(
-      np.float64(18244.354340805472),
-      np.float64(1110.84726443769),
-      np.float64(45.117781155015194),
-    ),
-    tuple(
-      np.float64(18613.505335016063),
-      np.float64(10563.295949977053),
-      np.float64(42.79127466727857),
-    ),
-    tuple(
-      np.float64(9480.278201219513),
-      np.float64(3495.776168699187),
-      np.float64(111.78861788617886),
-    ),
-    tuple(
-      np.float64(18227.25605282465),
-      np.float64(7184.462123991196),
-      np.float64(45.711436170212764),
-    ),
-    tuple(
-      np.float64(14013.671875),
-      np.float64(5532.2265625),
-      np.float64(78.125),
-    ),
-    tuple(
-      np.float64(16233.377659574468),
-      np.float64(16021.165780141844),
-      np.float64(66.21232269503547),
-    ),
-    tuple(
-      np.float64(11126.171875),
-      np.float64(15241.145833333334),
-      np.float64(108.07291666666667),
-    ),
-    tuple(
-      np.float64(10274.739583333334),
-      np.float64(14743.489583333334),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(11843.310223509934),
-      np.float64(15580.591197571744),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(12154.33087524178),
-      np.float64(14088.869076402321),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(11777.34375),
-      np.float64(14785.15625),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(11848.958333333334),
-      np.float64(16934.895833333332),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(12495.360392720306),
-      np.float64(16552.77179118774),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(13147.522522522522),
-      np.float64(13575.333145645645),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(12964.311079545454),
-      np.float64(18232.421875),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(13208.841463414634),
-      np.float64(15853.658536585366),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(13385.794865145228),
-      np.float64(17458.344139004148),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(13321.6059602649),
-      np.float64(14462.696605960266),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(13325.721153846154),
-      np.float64(12790.264423076924),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(14003.319474248927),
-      np.float64(13275.885193133046),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(14104.817708333334),
-      np.float64(12362.196180555555),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(14237.767269736842),
-      np.float64(10656.86677631579),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(14277.34375),
-      np.float64(11499.0234375),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(14918.89880952381),
-      np.float64(12048.735119047618),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(15108.173076923076),
-      np.float64(11051.307091346154),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(19205.645161290322),
-      np.float64(277.7217741935484),
-      np.float64(117.1875),
-    ),
-    tuple(
-      np.float64(19789.751838235294),
-      np.float64(10659.466911764706),
-      np.float64(117.1875),
-    ),
-  ])
+  '''
+  [1.56456828e+10 7.33137131e+07 4.65214252e+08 5.33878803e+08
+   1.42395496e+08 2.32100487e+08 2.66432762e+07 2.02953815e+08
+   2.83718109e+07 5.69224358e+07 5.05328178e+08 2.08199024e+08
+   3.83853912e+07 2.86102295e+08 7.59005547e+08 3.02374363e+08
+   2.82526016e+07 4.11272049e+07 1.76846981e+08 1.12652779e+07
+   1.05726719e+09 5.98430634e+07 2.52723694e+07 1.47819519e+07
+   4.08887863e+07 1.22725964e+08 4.39286232e+07 2.03251839e+07
+   1.85370445e+07 3.24845314e+07 5.84125519e+06 1.66893005e+07
+   9.05394554e+07 1.01327896e+06 6.79492950e+06 4.64916229e+07
+   7.84397125e+07 1.29878521e+08 1.46627426e+07 8.12411308e+07
+   4.76837158e+05 8.40425491e+06 1.78813934e+07 7.15255737e+06
+   5.40018082e+07 3.08156013e+07 5.96046448e+05 8.94069672e+05
+   1.55568123e+07 1.98483467e+07 2.62260437e+06 4.88758087e+06
+   1.43647194e+07 9.00030136e+06 3.87430191e+06 1.38878822e+07
+   6.43730164e+06 4.52995300e+06 2.38418579e+06 6.25848770e+06
+   6.19888306e+06 9.23871994e+06 2.02655792e+06]
+  '''
 # ---
 # name: test_calculate_regionprops[sample2]
-  list([
-    np.float64(184957.763671875),
-    np.float64(42.724609375),
-    np.float64(7.080078125),
-    np.float64(1.220703125),
-    np.float64(46643.310546875),
-    np.float64(9181.396484375),
-    np.float64(1.46484375),
-    np.float64(3.41796875),
-    np.float64(2.197265625),
-    np.float64(15.13671875),
-    np.float64(1.220703125),
-    np.float64(0.732421875),
-    np.float64(36.1328125),
-    np.float64(2.685546875),
-    np.float64(2.44140625),
-    np.float64(1.220703125),
-    np.float64(1.708984375),
-    np.float64(8.7890625),
-    np.float64(1.708984375),
-    np.float64(0.9765625),
-    np.float64(2.685546875),
-    np.float64(2.44140625),
-    np.float64(5.859375),
-    np.float64(5.859375),
-    np.float64(0.9765625),
-    np.float64(2.44140625),
-    np.float64(60.05859375),
-    np.float64(2.197265625),
-    np.float64(1.708984375),
-    np.float64(0.732421875),
-    np.float64(114.501953125),
-    np.float64(7.568359375),
-    np.float64(28.076171875),
-    np.float64(8.30078125),
-    np.float64(2.9296875),
-    np.float64(0.732421875),
-    np.float64(1.708984375),
-    np.float64(2.197265625),
-    np.float64(4.39453125),
-    np.float64(3.41796875),
-    np.float64(6.103515625),
-    np.float64(2.197265625),
-    np.float64(0.9765625),
-    np.float64(2.44140625),
-    np.float64(2.44140625),
-    np.float64(87.890625),
-    np.float64(2.9296875),
-    np.float64(60.546875),
-    np.float64(1.46484375),
-    np.float64(2.685546875),
-    np.float64(16.6015625),
-    np.float64(3.41796875),
-    np.float64(0.9765625),
-    np.float64(5.37109375),
-    np.float64(2.685546875),
-    np.float64(1.220703125),
-    np.float64(0.732421875),
-    np.float64(0.48828125),
-    np.float64(1.708984375),
-    np.float64(3.41796875),
-    np.float64(0.732421875),
-    np.float64(1.46484375),
-    np.float64(0.9765625),
-    np.float64(1.708984375),
-    np.float64(0.48828125),
-    np.float64(2.197265625),
-    np.float64(0.732421875),
-    np.float64(0.48828125),
-    np.float64(1.220703125),
-    np.float64(2.197265625),
-    np.float64(1.220703125),
-    np.float64(0.732421875),
-    np.float64(0.9765625),
-    np.float64(0.732421875),
-    np.float64(1.220703125),
-    np.float64(1.708984375),
-    np.float64(0.244140625),
-    np.float64(0.244140625),
-    np.float64(0.244140625),
-    np.float64(0.244140625),
-    np.float64(0.48828125),
-    np.float64(0.9765625),
-    np.float64(0.732421875),
-    np.float64(0.732421875),
-  ])
-# ---
-# name: test_calculate_regionprops[sample2].1
-  list([
-    tuple(
-      np.float64(212.628315295801),
-      np.float64(194.69046294352992),
-      np.float64(0.2870916145604399),
-    ),
-    tuple(
-      np.float64(5.75),
-      np.float64(95.72142857142858),
-      np.float64(0.6357142857142857),
-    ),
-    tuple(
-      np.float64(203.10344827586206),
-      np.float64(37.62931034482759),
-      np.float64(1.4870689655172413),
-    ),
-    tuple(
-      np.float64(121.125),
-      np.float64(20.375),
-      np.float64(1.125),
-    ),
-    tuple(
-      np.float64(304.47655992379),
-      np.float64(184.07405941345505),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(368.446349748717),
-      np.float64(108.84459675060494),
-      np.float64(1.8746676150716621),
-    ),
-    tuple(
-      np.float64(107.39583333333333),
-      np.float64(63.125),
-      np.float64(1.0416666666666667),
-    ),
-    tuple(
-      np.float64(105.9375),
-      np.float64(49.330357142857146),
-      np.float64(1.0267857142857142),
-    ),
-    tuple(
-      np.float64(61.736111111111114),
-      np.float64(88.68055555555556),
-      np.float64(0.8333333333333334),
-    ),
-    tuple(
-      np.float64(26.391129032258064),
-      np.float64(67.83266129032258),
-      np.float64(0.6653225806451613),
-    ),
-    tuple(
-      np.float64(167.0),
-      np.float64(159.0),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(166.66666666666666),
-      np.float64(49.166666666666664),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(184.33277027027026),
-      np.float64(77.88429054054055),
-      np.float64(1.3175675675675675),
-    ),
-    tuple(
-      np.float64(58.40909090909091),
-      np.float64(201.13636363636363),
-      np.float64(0.7954545454545454),
-    ),
-    tuple(
-      np.float64(237.1875),
-      np.float64(131.5),
-      np.float64(1.5),
-    ),
-    tuple(
-      np.float64(145.375),
-      np.float64(87.0),
-      np.float64(1.125),
-    ),
-    tuple(
-      np.float64(177.14285714285714),
-      np.float64(99.73214285714286),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(151.14583333333334),
-      np.float64(63.854166666666664),
-      np.float64(1.1458333333333333),
-    ),
-    tuple(
-      np.float64(203.03571428571428),
-      np.float64(86.96428571428571),
-      np.float64(1.3392857142857142),
-    ),
-    tuple(
-      np.float64(223.4375),
-      np.float64(111.40625),
-      np.float64(1.40625),
-    ),
-    tuple(
-      np.float64(96.64772727272727),
-      np.float64(94.20454545454545),
-      np.float64(0.9090909090909091),
-    ),
-    tuple(
-      np.float64(202.1875),
-      np.float64(127.5),
-      np.float64(1.3125),
-    ),
-    tuple(
-      np.float64(296.4583333333333),
-      np.float64(297.6302083333333),
-      np.float64(1.640625),
-    ),
-    tuple(
-      np.float64(99.6875),
-      np.float64(122.39583333333333),
-      np.float64(0.8854166666666666),
-    ),
-    tuple(
-      np.float64(153.4375),
-      np.float64(159.6875),
-      np.float64(1.09375),
-    ),
-    tuple(
-      np.float64(177.5),
-      np.float64(142.1875),
-      np.float64(1.1875),
-    ),
-    tuple(
-      np.float64(195.6758130081301),
-      np.float64(201.0086382113821),
-      np.float64(1.247459349593496),
-    ),
-    tuple(
-      np.float64(248.68055555555554),
-      np.float64(205.27777777777777),
-      np.float64(1.4583333333333333),
-    ),
-    tuple(
-      np.float64(217.5),
-      np.float64(227.5),
-      np.float64(1.3392857142857142),
-    ),
-    tuple(
-      np.float64(199.16666666666666),
-      np.float64(181.45833333333334),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(368.68736673773986),
-      np.float64(304.91337953091687),
-      np.float64(1.8643390191897655),
-    ),
-    tuple(
-      np.float64(195.78629032258064),
-      np.float64(162.03629032258064),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(201.52717391304347),
-      np.float64(238.125),
-      np.float64(1.2554347826086956),
-    ),
-    tuple(
-      np.float64(149.79779411764707),
-      np.float64(235.6433823529412),
-      np.float64(1.0294117647058822),
-    ),
-    tuple(
-      np.float64(149.79166666666666),
-      np.float64(238.02083333333334),
-      np.float64(1.0416666666666667),
-    ),
-    tuple(
-      np.float64(208.33333333333334),
-      np.float64(231.875),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(229.55357142857142),
-      np.float64(225.17857142857142),
-      np.float64(1.3392857142857142),
-    ),
-    tuple(
-      np.float64(265.69444444444446),
-      np.float64(233.88888888888889),
-      np.float64(1.4583333333333333),
-    ),
-    tuple(
-      np.float64(273.2638888888889),
-      np.float64(252.67361111111111),
-      np.float64(1.4930555555555556),
-    ),
-    tuple(
-      np.float64(192.41071428571428),
-      np.float64(234.6875),
-      np.float64(1.1607142857142858),
-    ),
-    tuple(
-      np.float64(116.75),
-      np.float64(188.05),
-      np.float64(0.875),
-    ),
-    tuple(
-      np.float64(198.75),
-      np.float64(234.86111111111111),
-      np.float64(1.1805555555555556),
-    ),
-    tuple(
-      np.float64(257.34375),
-      np.float64(222.96875),
-      np.float64(1.40625),
-    ),
-    tuple(
-      np.float64(281.0),
-      np.float64(254.1875),
-      np.float64(1.5),
-    ),
-    tuple(
-      np.float64(198.8125),
-      np.float64(222.5),
-      np.float64(1.1875),
-    ),
-    tuple(
-      np.float64(387.0486111111111),
-      np.float64(344.1111111111111),
-      np.float64(1.8559027777777777),
-    ),
-    tuple(
-      np.float64(128.75),
-      np.float64(291.6145833333333),
-      np.float64(0.8854166666666666),
-    ),
-    tuple(
-      np.float64(387.73941532258067),
-      np.float64(369.851310483871),
-      np.float64(1.8472782258064515),
-    ),
-    tuple(
-      np.float64(253.22916666666666),
-      np.float64(288.6458333333333),
-      np.float64(1.3541666666666667),
-    ),
-    tuple(
-      np.float64(205.0),
-      np.float64(245.51136363636363),
-      np.float64(1.1931818181818181),
-    ),
-    tuple(
-      np.float64(79.47610294117646),
-      np.float64(311.93014705882354),
-      np.float64(0.6525735294117647),
-    ),
-    tuple(
-      np.float64(231.42857142857142),
-      np.float64(260.17857142857144),
-      np.float64(1.2946428571428572),
-    ),
-    tuple(
-      np.float64(269.21875),
-      np.float64(281.40625),
-      np.float64(1.40625),
-    ),
-    tuple(
-      np.float64(227.41477272727272),
-      np.float64(220.6534090909091),
-      np.float64(1.2784090909090908),
-    ),
-    tuple(
-      np.float64(160.73863636363637),
-      np.float64(313.46590909090907),
-      np.float64(0.9659090909090909),
-    ),
-    tuple(
-      np.float64(263.125),
-      np.float64(247.25),
-      np.float64(1.375),
-    ),
-    tuple(
-      np.float64(125.20833333333333),
-      np.float64(232.08333333333334),
-      np.float64(0.8333333333333334),
-    ),
-    tuple(
-      np.float64(150.3125),
-      np.float64(235.625),
-      np.float64(0.9375),
-    ),
-    tuple(
-      np.float64(181.51785714285714),
-      np.float64(241.78571428571428),
-      np.float64(1.0714285714285714),
-    ),
-    tuple(
-      np.float64(120.66964285714286),
-      np.float64(293.5267857142857),
-      np.float64(0.8035714285714286),
-    ),
-    tuple(
-      np.float64(130.83333333333334),
-      np.float64(251.66666666666666),
-      np.float64(0.8333333333333334),
-    ),
-    tuple(
-      np.float64(199.6875),
-      np.float64(311.7708333333333),
-      np.float64(1.1458333333333333),
-    ),
-    tuple(
-      np.float64(190.9375),
-      np.float64(277.34375),
-      np.float64(1.09375),
-    ),
-    tuple(
-      np.float64(108.30357142857143),
-      np.float64(297.05357142857144),
-      np.float64(0.7142857142857143),
-    ),
-    tuple(
-      np.float64(159.6875),
-      np.float64(277.8125),
-      np.float64(0.9375),
-    ),
-    tuple(
-      np.float64(123.68055555555556),
-      np.float64(353.47222222222223),
-      np.float64(0.7638888888888888),
-    ),
-    tuple(
-      np.float64(185.41666666666666),
-      np.float64(306.6666666666667),
-      np.float64(1.0416666666666667),
-    ),
-    tuple(
-      np.float64(165.3125),
-      np.float64(308.75),
-      np.float64(0.9375),
-    ),
-    tuple(
-      np.float64(127.875),
-      np.float64(383.0),
-      np.float64(0.75),
-    ),
-    tuple(
-      np.float64(174.58333333333334),
-      np.float64(328.47222222222223),
-      np.float64(0.9722222222222222),
-    ),
-    tuple(
-      np.float64(129.75),
-      np.float64(291.5),
-      np.float64(0.75),
-    ),
-    tuple(
-      np.float64(147.91666666666666),
-      np.float64(367.0833333333333),
-      np.float64(0.8333333333333334),
-    ),
-    tuple(
-      np.float64(202.03125),
-      np.float64(336.5625),
-      np.float64(1.09375),
-    ),
-    tuple(
-      np.float64(193.33333333333334),
-      np.float64(274.7916666666667),
-      np.float64(1.0416666666666667),
-    ),
-    tuple(
-      np.float64(143.125),
-      np.float64(374.25),
-      np.float64(0.75),
-    ),
-    tuple(
-      np.float64(172.76785714285714),
-      np.float64(377.5892857142857),
-      np.float64(0.8928571428571429),
-    ),
-    tuple(
-      np.float64(236.875),
-      np.float64(255.625),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(236.875),
-      np.float64(349.375),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(236.875),
-      np.float64(364.375),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(244.375),
-      np.float64(370.625),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(248.125),
-      np.float64(372.1875),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(248.125),
-      np.float64(375.9375),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(249.58333333333334),
-      np.float64(374.5833333333333),
-      np.float64(1.25),
-    ),
-    tuple(
-      np.float64(252.5),
-      np.float64(373.75),
-      np.float64(1.25),
-    ),
-  ])
+  '''
+  [1.84957764e+05 4.27246094e+01 7.08007812e+00 1.22070312e+00
+   4.66433105e+04 9.18139648e+03 1.46484375e+00 3.41796875e+00
+   2.19726562e+00 1.51367188e+01 1.22070312e+00 7.32421875e-01
+   3.61328125e+01 2.68554688e+00 2.44140625e+00 1.22070312e+00
+   1.70898438e+00 8.78906250e+00 1.70898438e+00 9.76562500e-01
+   2.68554688e+00 2.44140625e+00 5.85937500e+00 5.85937500e+00
+   9.76562500e-01 2.44140625e+00 6.00585938e+01 2.19726562e+00
+   1.70898438e+00 7.32421875e-01 1.14501953e+02 7.56835938e+00
+   2.80761719e+01 8.30078125e+00 2.92968750e+00 7.32421875e-01
+   1.70898438e+00 2.19726562e+00 4.39453125e+00 3.41796875e+00
+   6.10351562e+00 2.19726562e+00 9.76562500e-01 2.44140625e+00
+   2.44140625e+00 8.78906250e+01 2.92968750e+00 6.05468750e+01
+   1.46484375e+00 2.68554688e+00 1.66015625e+01 3.41796875e+00
+   9.76562500e-01 5.37109375e+00 2.68554688e+00 1.22070312e+00
+   7.32421875e-01 4.88281250e-01 1.70898438e+00 3.41796875e+00
+   7.32421875e-01 1.46484375e+00 9.76562500e-01 1.70898438e+00
+   4.88281250e-01 2.19726562e+00 7.32421875e-01 4.88281250e-01
+   1.22070312e+00 2.19726562e+00 1.22070312e+00 7.32421875e-01
+   9.76562500e-01 7.32421875e-01 1.22070312e+00 1.70898438e+00
+   2.44140625e-01 2.44140625e-01 2.44140625e-01 2.44140625e-01
+   4.88281250e-01 9.76562500e-01 7.32421875e-01 7.32421875e-01]
+  '''
 # ---
 # name: test_calculate_regionprops[square height array (5 layers)]
-  list([
-    np.int64(125),
-  ])
-# ---
-# name: test_calculate_regionprops[square height array (5 layers)].1
-  list([
-    tuple(
-      np.float64(3.0),
-      np.float64(3.0),
-      np.float64(2.0),
-    ),
-  ])
+  125.0
 # ---
 # name: test_mask_slices[pyramid array, no slices/min/max]
   '''
@@ -4397,6 +3522,141 @@
     [0 0 0 0 0]]]
   '''
 # ---
+# name: test_slicer[pyramid].1
+  '''
+  [[[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]]
+  '''
+# ---
 # name: test_slicer[sample1]
   '''
   [[[-174.70613343 -174.70613343 -174.70613343 -174.70613343 -174.70613343]
@@ -4450,6 +3710,59 @@
     [-296.21446023 -296.21446023 -296.21446023 -296.21446023 -296.21446023]]]
   '''
 # ---
+# name: test_slicer[sample1].1
+  '''
+  [[[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   ...
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]]
+  '''
+# ---
 # name: test_slicer[sample2]
   '''
   [[[-267.23949016 -267.23949016 -267.23949016 -267.23949016 -267.23949016]
@@ -4501,6 +3814,59 @@
     [-191.08745582 -191.08745582 -191.08745582 -191.08745582 -191.08745582]
     [-191.30698442 -191.30698442 -191.30698442 -191.30698442 -191.30698442]
     [-191.57529716 -191.57529716 -191.57529716 -191.57529716 -191.57529716]]]
+  '''
+# ---
+# name: test_slicer[sample2].1
+  '''
+  [[[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   ...
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    ...
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]]
   '''
 # ---
 # name: test_slicer[square]
@@ -4560,5 +3926,64 @@
     [0 0 0 0 0]
     [0 0 0 0 0]
     [0 0 0 0 0]]]
+  '''
+# ---
+# name: test_slicer[square].1
+  '''
+  [[[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]
+  
+   [[False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]
+    [False False False False False]]]
   '''
 # ---

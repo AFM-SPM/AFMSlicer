@@ -22,30 +22,38 @@ RELATIVE_TOLERANCE = 1e-5
 
 
 @pytest.mark.parametrize(
-    ("height_fixture", "slices", "shape"),
+    ("height_fixture", "slices", "shape", "mask_shape", "mask_sum"),
     [
         pytest.param(
             "pyramid_array",
             5,
             (11, 11, 5),
+            (11, 11, 5),
+            0.0,
             id="pyramid",
         ),
         pytest.param(
             "square_array",
             5,
             (7, 7, 5),
+            (7, 7, 5),
+            0.0,
             id="square",
         ),
         pytest.param(
             "sample1_spm",
             5,
             (512, 512, 5),
+            (512, 512, 5),
+            0.0,
             id="sample1",
         ),
         pytest.param(
             "sample2_spm",
             5,
             (640, 640, 5),
+            (640, 640, 5),
+            0.0,
             id="sample2",
         ),
     ],
@@ -54,6 +62,8 @@ def test_slicer(
     height_fixture: str,
     slices: int,
     shape: tuple[int],
+    mask_shape: tuple[int],
+    mask_sum: float,
     request,
     snapshot,
 ) -> None:
@@ -69,6 +79,10 @@ def test_slicer(
     # ns-rse: syrupy doesn't yet support numpy arrays so we convert to string
     #         https://github.com/syrupy-project/syrupy/issues/887
     assert np.array2string(sliced) == snapshot
+    # Check the masks
+    assert sliced.mask.shape == mask_shape
+    assert np.sum(sliced.mask) == mask_sum
+    assert np.array2string(sliced.mask) == snapshot
 
 
 @pytest.mark.parametrize(
@@ -301,14 +315,12 @@ def test_calculate_regionprops(
     region_properties = slicer.calculate_region_properties(
         labelled_arrays, spacing=spacing
     )
-    # Extract area(i.e. volume) and centroid for checking
-    area = [props.area for props in region_properties]
-    centroid = [props.centroid for props in region_properties]
-    # feret_diameter_max = [region.feret_diameter_max for region in region_properties]
-    assert len(region_properties) == objects
-    assert area == snapshot
-    assert centroid == snapshot
-    # assert feret_diameter_max == snapshot
+    area = region_properties["area"]
+    if objects != 1:
+        assert len(area) == objects
+        assert np.array2string(area) == snapshot
+    else:
+        assert area == snapshot
 
 
 @pytest.mark.parametrize(

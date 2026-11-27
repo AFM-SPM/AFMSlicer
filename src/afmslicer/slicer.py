@@ -61,6 +61,38 @@ def mask_slices(
     return sliced_mask
 
 
+def mask_array(
+    array: npt.NDArray[np.float64], mask: npt.NDArray[np.bool] | None = None
+) -> npt.NDArray[np.float64]:
+    """
+    Make a masked copy of an array.
+
+    Parameters
+    ----------
+    array : npt.NDArray[np.float64]
+        Array to be masked.
+    mask : npt.NDArray[np.bool], optional
+        Mask to apply to data.
+
+    Returns
+    -------
+    npt.NDArray[np.float64]
+        ``MaskedArray`` of original ``array``. If no mask is supplied the mask is ``None``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from afmslicer import slicer
+    >>>
+    >>> array = np.asarray([[1.0, 2.0], [2.0, 1.0]], dtype=np.float64)
+    >>> masked_array = mask_array(array=array)
+    >>> mask = np.asarray([[False, True], [True, False]], dtype=np.bool)
+    >>> masked_array = mask_array(array=array, mask=mask)
+    """
+    mask = None if mask is None else mask
+    return np.ma.MaskedArray(data=array, mask=mask)
+
+
 def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.float64]:
     """
     Convert a two-dimensional array to a three-dimensional stacked array with copies of the original in each layer.
@@ -94,6 +126,7 @@ def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.floa
         [8, 8],
         [9, 9]]])
     """
+    heights = mask_array(array=heights)
     return np.repeat(
         heights[
             :,
