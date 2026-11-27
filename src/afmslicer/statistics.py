@@ -370,7 +370,8 @@ def cumulative_areas(areas: list[npt.NDArray[np.float64]]) -> list[pd.DataFrame]
             ]
     >>> statistics.cumulative_areas(areas)
     """
-    return [cumulative_area(area) for area in areas]
+    # The if clause is required in case there is a layer with zero area
+    return [cumulative_area(area) for area in areas if area]
 
 
 def concatenate_areas(areas: list[pd.DataFrame]) -> pd.DataFrame:
