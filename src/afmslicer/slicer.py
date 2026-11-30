@@ -64,7 +64,9 @@ def to_binary(
 
 
 def mask_array(
-    array: npt.NDArray[np.float64], mask: npt.NDArray[np.bool] | None = None
+    array: npt.NDArray[np.float64],
+    mask: npt.NDArray[np.bool] | None = None,
+    fill_value: int = 0,
 ) -> npt.NDArray[np.float64]:
     """
     Make a masked copy of an array.
@@ -75,6 +77,8 @@ def mask_array(
         Array to be masked.
     mask : npt.NDArray[np.bool], optional
         Mask to apply to data.
+    fill_value : int
+        Value to use for masked points, defaults to ``0`` and shouldn't need changing.
 
     Returns
     -------
@@ -92,7 +96,7 @@ def mask_array(
     >>> masked_array = mask_array(array=array, mask=mask)
     """
     mask = None if mask is None else mask
-    return np.ma.MaskedArray(data=array, mask=mask)
+    return np.ma.MaskedArray(data=array, mask=mask, fill_value=fill_value)
 
 
 def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.float64]:
