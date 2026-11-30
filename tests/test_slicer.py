@@ -133,7 +133,7 @@ def test_mask_slices(
 ) -> None:
     """Test for mask_slices()."""
     sliced_array: npt.NDArray = request.getfixturevalue(sliced_fixture)
-    masked_slices = slicer.mask_slices(
+    masked_slices = slicer.to_binary(
         stacked_array=sliced_array,
         slices=slices,
         min_height=min_height,

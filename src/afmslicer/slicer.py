@@ -8,14 +8,14 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 from loguru import logger
-from skimage.measure import label, regionprops  # pylint: disable=no-name-in-module
+from skimage import measure  # pylint: disable=no-name-in-module
 from skimage.segmentation import (  # pylint: disable=no-name-in-module
     clear_border,
     watershed,
 )
 
 
-def mask_slices(
+def to_binary(
     stacked_array: npt.NDArray[np.float64],
     slices: int | None = None,
     layers: npt.NDArray | None = None,
@@ -23,11 +23,13 @@ def mask_slices(
     max_height: np.float64 | None = None,
 ) -> npt.NDArray[bool]:
     """
-    Convert a three-dimensional sliced array into masks based.
+    Convert a three-dimensional sliced array of heights into binary arrays.
 
-    A three-dimensional array is converted to masked layers where each layer indicates whether a position in the
-    two-dimensional cross-section is above the threshold for that layer. Thresholds are determined from the data itself
-    if not explicitly provided.
+    A three-dimensional array of heights is converted to binary where each layer indicates whether a position in the
+    two-dimensional cross-section is above the threshold for that layer. If not explicitly provided thresholds are
+    determined from the data itself.
+
+    This is a prelude to segmenting each layer to identify objects.
 
     Parameters
     ----------
@@ -45,7 +47,7 @@ def mask_slices(
     Returns
     -------
     npt.NDArray[bool]
-        Three-dimensional array of masks.
+        Three-dimensional binary array.
     """
     slices = stacked_array.shape[2] if slices is None else slices
     min_height = np.min(stacked_array) if min_height is None else min_height
@@ -95,7 +97,7 @@ def mask_array(
 
 def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.float64]:
     """
-    Convert a two-dimensional array to a three-dimensional stacked array with copies of the original in each layer.
+    Convert a two-dimensional array of heights to a three-dimensional masked array.
 
     Parameters
     ----------
@@ -107,7 +109,8 @@ def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.floa
     Returns
     -------
     npt.NDArray[np.float64]
-        Expanded numpy array with the original two-dimensional array copied ``slices`` in the third dimension.
+        Expanded numpy array to three dimensions as `numpy masked array
+        <https://numpy.org/doc/stable/reference/maskedarray.html`_ .
 
     Examples
     --------
@@ -177,12 +180,9 @@ def segment(
     npt.NDArray
         Labelled array of objects.
     """
-    if method is None:
-        method = "label"
-        # logger.info("No segmentation method specified, defaulting to 'label'.")
+    method = "label" if method is None else method
     if tidy_border:
         array = clear_border(array)
-        # logger.info("")
     segmenter = _get_segments(method)
     return segmenter(array, **kwargs)
 
@@ -257,7 +257,7 @@ def _label(array: npt.NDArray[np.int32], **kwargs) -> npt.NDArray[np.int32]:
     npt.NDArray[np.int32]
         Labelled image.
     """
-    return label(array, **kwargs).astype(np.int32)
+    return measure.label(array, **kwargs).astype(np.int32)
 
 
 def segment_slices(
@@ -286,8 +286,8 @@ def segment_slices(
 
 
 def region_properties_by_slices(
-    array: npt.NDArray[np.int32], spacing: float
-) -> list[Any]:
+    array: npt.NDArray[np.int32], spacing: float, properties: list[str] | None = None
+) -> list[dict[str, npt.NDArray]]:
     """
     Calculate region properties for each layer in a three-dimensinoal sliced array.
 
@@ -299,9 +299,8 @@ def region_properties_by_slices(
         Pixel to nanometer scaling.
     properties : list[str], optional
         List of properties to calculate (see `Scikit Image Region Properties Note
-    <https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops>_`). Should include
-    ``label`` and defaults to ``['label', 'area']``.
-
+        <https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops>_`). Should include
+        ``label`` and defaults to ``['label', 'area']``.
 
     Returns
     -------
@@ -333,7 +332,7 @@ def mask_small_artefacts(
     ----------
     labelled_array : npt.NDArray[np.int32]
         A three-dimensional array with labelled regions.
-    properties : dict[int, Any]
+    properties : list[dict[str, npt.NDArray]]
         The properties of labelled objects for each layer.
     minimum_size : float
         Minimum size below which labelled regions are removed.

@@ -201,7 +201,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         # Update heights after flattening
         self.update_heights()
         # Mask each layer
-        self.sliced_mask = slicer.mask_slices(
+        self.sliced_mask = slicer.to_binary(
             stacked_array=self.sliced_array,
             slices=self.slices,
             layers=self.layers,
