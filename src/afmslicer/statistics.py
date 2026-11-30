@@ -25,7 +25,9 @@ def count_pores(sliced_region_properties: list[Any]) -> npt.NDArray[np.int32]:
     npt.NDArray[np.int32]
         A list of the number of region properties detected in each layer.
     """
-    return np.asarray([len(region_props) for region_props in sliced_region_properties])
+    return np.asarray(
+        [len(region_props["label"]) for region_props in sliced_region_properties]
+    )
 
 
 def area_pores(sliced_region_properties: list[list[Any]]) -> list[list[float]]:
