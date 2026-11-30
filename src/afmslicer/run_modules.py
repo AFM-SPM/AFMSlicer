@@ -175,7 +175,6 @@ def process(args: argparse.Namespace | None = None) -> None:
 
     # Get a dictionary of all the image data dictionaries.
     scan_data_dict = _load_scans(img_files, config)
-
     with Pool(processes=config["cores"]) as pool:
         processed_all = defaultdict()
         with tqdm(
@@ -202,8 +201,9 @@ def process(args: argparse.Namespace | None = None) -> None:
         {image_name: image.statistics for image_name, image in processed_all.items()}
     )
     # Classify pores into color
+    statistics_all_df.index.names = ["image", "layer"]
     statistics_all_df = statistics.classify_pore_size(
-        df=statistics_all_df,
+        df=statistics_all_df.reset_index(),
         area_thresholds=config["slicing"]["area_thresholds"],
         pore_colors=config["slicing"]["pore_colors"],
         area_val="area",

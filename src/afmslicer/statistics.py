@@ -111,7 +111,7 @@ def volume_by_layer(
     return np.asarray(areas) * scale
 
 
-def create_statistics_dictionary(
+def create_statistics_df(
     sliced_region_properties: list[list[Any]],
 ) -> pd.DataFrame:
     """
@@ -242,8 +242,7 @@ def classify_pore_size(
     # Force type as `str`, seems case_when() doesn't enforce new string type in Pandas 3.0.1
     # https://pandas.pydata.org/docs/user_guide/migration-3-strings.html
     df["pore_color"] = df["pore_color"].astype("str")
-    df.index.names = ["image", "layer", "pore"]
-    return df.reset_index()
+    return df
 
 
 def summarise_pores(df: pd.DataFrame, pore_colors: list[str]) -> pd.DataFrame:
@@ -373,7 +372,7 @@ def cumulative_areas(areas: list[npt.NDArray[np.float64]]) -> list[pd.DataFrame]
     >>> statistics.cumulative_areas(areas)
     """
     # The if clause is required in case there is a layer with zero area
-    return [cumulative_area(area) for area in areas if area]
+    return [cumulative_area(area) for area in areas if len(area) > 0]
 
 
 def concatenate_areas(areas: list[pd.DataFrame]) -> pd.DataFrame:

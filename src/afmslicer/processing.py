@@ -109,7 +109,7 @@ def filter_scan(
         return (topostats_object.filename, False)
 
 
-# Slicing : slicing_scan() to process a single image, slicing() to process in parallele
+# Slicing : slicing_scan() to process a single image, slicing() to process in parallel
 def slicer_scan(
     topostats_object: TopoStats,
     config: dict[str, Any] | None = None,

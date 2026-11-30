@@ -14,10 +14,9 @@ from pydantic import ConfigDict, Field
 from pydantic.dataclasses import dataclass
 from topostats.classes import TopoStats
 
-from afmslicer import __version__, io, plotting, slicer, statistics
+from afmslicer import __version__, plotting, slicer, statistics
 
 # pylint: disable=too-many-instance-attributes
-# ruff: noqa: TRY203
 
 
 @dataclass(
@@ -297,16 +296,17 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             )
         else:
             self.sliced_segments_clean = self.sliced_segments
-        # ns-rse 2025-12-10 : Need to redo sliced_region_properties using "clean" version with small regions masked
-        # Calculate region properties on clean slices after removal of small objects
-        self.sliced_clean_region_properties = slicer.region_properties_by_slices(
-            array=self.sliced_segments_clean, spacing=self.pixel_to_nm_scaling
-        )
-        logger.debug(f"[{self.filename}] : Clean region properties calculated")
+        # ns-rse 2026-11-30 - Pretty sure we can removed self.sliced_segments_clean as we are now using masked arrays
+        # throughout and so self.sliced_segments should be dropped in instead
         # Count the number of pores per layer
         self.pores_per_layer = statistics.count_pores(
             sliced_region_properties=self.sliced_region_properties
         )
+        self.statistics = statistics.create_statistics_df(
+            sliced_region_properties=self.sliced_region_properties
+        )
+        self.statistics.rename(columns={"label": "pore"}, inplace=True)  # noqa: PD002
+
         logger.debug(f"[{self.filename}] : Pores per layer extracted")
         if self.config["plotting"]["plot_layers"]:
             # Plot all segmented layers
@@ -396,15 +396,3 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
                 log=True,
                 grid=self.config["plotting"]["grid"],
             )
-
-    def _extract_statistics(self) -> None:
-        """Extract statistics from the ``sliced_region_properties`` attribute."""
-        try:
-            stats = statistics.create_statistics_dictionary(
-                sliced_region_properties=self.sliced_region_properties,
-            )
-            self.statistics = io.dict_to_df(data=stats)
-        except AttributeError:
-            raise
-        except TypeError:  # pylint: disable=try-except-raise
-            raise

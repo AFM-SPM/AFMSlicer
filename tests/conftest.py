@@ -1273,11 +1273,14 @@ def fixture_small_artefacts_region_properties(
 
 
 @pytest.fixture
-def small_artefacts_layered(
-    small_artefacts_labelled: npt.NDArray[np.int32],
+def small_artefacts_layered_mask(
+    small_artefacts_labelled_masked_array: npt.NDArray[np.int32],
 ) -> npt.NDArray[np.int32]:
-    """Three-dimensional array of labelled layers (both are identical)."""
-    return np.stack((small_artefacts_labelled, small_artefacts_labelled), axis=2)
+    """Three dimensional masked array of small artefacts."""
+    return np.stack(
+        (small_artefacts_labelled_masked_array, small_artefacts_labelled_masked_array),
+        axis=2,
+    )
 
 
 @pytest.fixture

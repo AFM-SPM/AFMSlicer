@@ -127,7 +127,6 @@ def test_AFMSlicer(
         "sliced_segments_fixture",
         "sliced_segments_clean_fixture",
         "sliced_region_properties_fixture",
-        "sliced_clean_region_properties_fixture",
         "pixel_to_nm_scaling",
     ),
     [
@@ -145,7 +144,6 @@ def test_AFMSlicer(
             "pyramid_segment_label_5",
             "pyramid_sliced_segments_clean_5",
             "pyramid_sliced_region_properties_5",
-            "pyramid_sliced_clean_region_properties_5",
             1.0,
             id="basic",
         ),
@@ -163,7 +161,6 @@ def test_AFMSlicer(
             "afmslicer_sample1_sliced_segment",
             "afmslicer_sample1_segments_clean",
             "afmslicer_sample1_region_properties",
-            "afmslicer_sample1_clean_region_properties",
             39.0625,
             id="sample1 layers=5",
         ),
@@ -183,7 +180,6 @@ def test_AFMSlicer(
             "afmslicer_sample2_sliced_segment",
             "afmslicer_sample2_segments_clean",
             "afmslicer_sample2_region_properties",
-            "afmslicer_sample2_clean_region_properties",
             0.625,
             id="sample2 layers=5",
         ),
@@ -203,9 +199,9 @@ def test_slice_image(
     sliced_segments_fixture: str,
     sliced_segments_clean_fixture: str,
     sliced_region_properties_fixture: str,
-    sliced_clean_region_properties_fixture: str,
     pixel_to_nm_scaling: float,
     request,
+    snapshot,
 ) -> plt.Figure:
     """Test for creating ``AFMSlicer`` object."""
     afmslicer_object = request.getfixturevalue(fixture)
@@ -214,10 +210,6 @@ def test_slice_image(
     sliced_mask = request.getfixturevalue(sliced_mask_fixture)
     sliced_segments = request.getfixturevalue(sliced_segments_fixture)
     sliced_segments_clean = request.getfixturevalue(sliced_segments_clean_fixture)
-    sliced_region_properties = request.getfixturevalue(sliced_region_properties_fixture)
-    sliced_clean_region_properties = request.getfixturevalue(
-        sliced_clean_region_properties_fixture
-    )
     assert isinstance(afmslicer_object, AFMSlicer)
     assert isinstance(afmslicer_object.config, dict)
     assert afmslicer_object.filename == filename
@@ -250,21 +242,11 @@ def test_slice_image(
     # 2026-01-08 - skip three of the region properties for now as getting from the __eq__ method...
     #   NotImplementedError: `moments_hu` supports spacing = (1, 1) only
     if sliced_region_properties_fixture not in {
-        "pyramid_sliced_region_properties_2",
         "afmslicer_sample1_region_properties",
         "afmslicer_sample2_region_properties",
     }:
-        assert afmslicer_object.sliced_region_properties == sliced_region_properties
-    if sliced_clean_region_properties_fixture not in {
-        "pyramid_sliced_clean_region_properties_5",  # Whole image is masked
-        "pyramid_sliced_clean_region_properties_2",  # Whole image is masked
-        "afmslicer_sample1_clean_region_properties",  # Same moments_hu error as above
-        "afmslicer_sample2_clean_region_properties",  # Same moments_hu error as above
-    }:
-        assert (
-            afmslicer_object.sliced_clean_region_properties
-            == sliced_clean_region_properties
-        )
+        print(f"\n{sliced_region_properties_fixture=}\n")
+        assert afmslicer_object.sliced_region_properties == snapshot
     # Check plots
     assert isinstance(afmslicer_object.fig_objects_per_layer, tuple)
     assert isinstance(afmslicer_object.fig_objects_per_layer[0], plt.Figure)
