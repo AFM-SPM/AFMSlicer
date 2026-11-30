@@ -109,7 +109,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
     sliced_region_properties: list[Any] | None = Field(
         default=None, description="List of region properties on each layer."
     )
-    sliced_clean_region_properties: list[Any] | None = Field(
+    sliced_region_properties_clean: list[Any] | None = Field(
         default=None, description=""
     )
     pores_per_layer: list[int] | None = Field(
@@ -221,11 +221,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             if self.segment_method is None
             else self.segment_method
         )
-        self.minimum_size = (
-            self.config["slicing"]["minimum_size"]
-            if self.minimum_size is None
-            else self.minimum_size
-        )
+        self.minimum_size = None if self.minimum_size is None else self.minimum_size
         self.filename = self.image_name if self.filename is None else self.filename
         self.image_name = self.filename if self.image_name is None else self.image_name
         self.afmslicer_version = (
@@ -284,8 +280,12 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             array=self.sliced_segments, spacing=self.pixel_to_nm_scaling
         )
         logger.debug(f"[{self.filename}] : Region properties calculated")
-        # Remove small objects
-        if self.config["slicing"]["minimum_size"] > 0:
+        # Mask small objects
+        # ns-rse 2026-12-01 : Can we just reassign this to `self.sliced_segments` given we are using masks? What is the
+        # benefit of keeping a copy? None I don't think, if doing so we should then recalculate the region properties
+        # rather than clean them but that then incurs another pass over every layer and call to
+        # skimage.measure.regionprops_table() which is expensive when we have already done this once ⚖️
+        if self.minimum_size and self.minimum_size > 0:
             self.sliced_segments_clean = slicer.mask_small_artefacts_all_layers(
                 labelled_array=self.sliced_segments,
                 properties=self.sliced_region_properties,
@@ -294,13 +294,27 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             logger.debug(
                 f"[{self.filename}] : Small artefacts masked across all layers"
             )
+            self.sliced_region_properties_clean = (
+                slicer.remove_small_areas_from_region_props(
+                    sliced_region_props=self.sliced_region_properties,
+                    minimum_size=self.minimum_size,
+                )
+            )
+            logger.debug(
+                f"[{self.filename}] : Small artefacts removed from region properties"
+            )
         else:
             self.sliced_segments_clean = self.sliced_segments
+            self.sliced_region_properties_clean = self.sliced_region_properties
+            logger.debug(
+                f"[{self.filename}] : Minimum size is {self.minimum_size}, small artefacts can not be masked"
+            )
         # ns-rse 2026-11-30 - Pretty sure we can removed self.sliced_segments_clean as we are now using masked arrays
         # throughout and so self.sliced_segments should be dropped in instead
         # Count the number of pores per layer
         self.pores_per_layer = statistics.count_pores(
-            sliced_region_properties=self.sliced_region_properties
+            sliced_region_properties=self.sliced_region_properties,
+            minimum_size=self.minimum_size,
         )
         self.statistics = statistics.create_statistics_df(
             sliced_region_properties=self.sliced_region_properties

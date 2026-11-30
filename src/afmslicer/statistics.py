@@ -11,22 +11,35 @@ from scipy.signal import find_peaks, peak_widths
 from scipy.stats import norm
 
 
-def count_pores(sliced_region_properties: list[Any]) -> npt.NDArray[np.int32]:
+def count_pores(
+    sliced_region_properties: list[Any], minimum_size: float | None = None
+) -> npt.NDArray[np.int32]:
     """
     Count the number of ``region_properties``, each of which represents a pore for all layers.
+
+    If ``minimum_size`` is provided then areas less than ``minimum_size`` are _not_ counted.
 
     Parameters
     ----------
     sliced_region_properties : list[Any]
         A list of region properties found on each layer.
+    minimum_size : float, optional
+        Minimum size for inclusion.
 
     Returns
     -------
     npt.NDArray[np.int32]
         A list of the number of region properties detected in each layer.
     """
+    if minimum_size:
+        areas_above_threshold = [
+            # Slice the areas array for those that are >= minimum_size
+            region_props["area"][region_props["area"] >= minimum_size]
+            for region_props in sliced_region_properties
+        ]
+        return np.asarray([len(areas) for areas in areas_above_threshold])
     return np.asarray(
-        [len(region_props["label"]) for region_props in sliced_region_properties]
+        [len(region_props["area"]) for region_props in sliced_region_properties]
     )
 
 

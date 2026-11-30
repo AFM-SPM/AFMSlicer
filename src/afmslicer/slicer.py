@@ -397,6 +397,56 @@ def mask_small_artefacts_all_layers(
     return masked_array
 
 
+def remove_small_areas_from_region_props(
+    sliced_region_props: list[dict[str, npt.NDArray]], minimum_size: float
+) -> list[dict[str, npt.NDArray]]:
+    """Remove areas less than minimum size from region properties.
+
+    Parameters
+    ----------
+    sliced_region_props : list[dict[str, npt.NDArray]]
+        List of dictionaries with keys ``label`` and ``area``, each dictionary corresponds to the
+        ``regionprops_table()`` of a slice/layer.
+    minimum_size : int | float
+        Minimum size to retain areas.
+
+    Returns
+    -------
+    list[dict[str, npt.NDArray]]
+        A filtered list of slice/layer region properties with ``label``/``area`` removed where ``area < minimum_size``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from afmslicer import slicer
+    >>>
+    >>> sliced_region_properties = [
+                {
+                    "label": np.asarray([1, 2, 3, 4, 5]),
+                    "area": np.asarray([10, 20, 30, 40, 50]),
+                }
+            ]
+    >>> minimum_size = 30
+    >>> slicer.remove_small_areas_from_region_properties(sliced_region_properties, minimum_size)
+        [
+            {
+                'area': array([30, 40, 50]),
+                'label': array([3, 4, 5]),
+            },
+        ]
+    """
+    if minimum_size:
+        clean = []
+        for region_props in sliced_region_props:
+            layer_info = {
+                "label": region_props["label"][region_props["area"] >= minimum_size],
+                "area": region_props["area"][region_props["area"] >= minimum_size],
+            }
+            clean.append(layer_info)
+        return clean
+    return sliced_region_props
+
+
 def slice_3d(
     array: npt.NDArray[np.float64], scaling: float, binary: bool = False
 ) -> npt.NDArray[np.int8, np.float64]:

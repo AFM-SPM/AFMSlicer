@@ -397,6 +397,53 @@ def test_mask_small_artefacts_all_layers(
 
 
 @pytest.mark.parametrize(
+    ("sliced_region_props", "minimum_size"),
+    [
+        pytest.param(
+            [
+                {
+                    "label": np.asarray([1, 2, 3, 4, 5]),
+                    "area": np.asarray([10, 20, 30, 40, 50]),
+                }
+            ],
+            9,
+            id="nothing to remove",
+        ),
+        pytest.param(
+            [
+                {
+                    "label": np.asarray([1, 2, 3, 4, 5]),
+                    "area": np.asarray([10, 20, 30, 40, 50]),
+                }
+            ],
+            30,
+            id="remove 2",
+        ),
+        pytest.param(
+            [
+                {
+                    "label": np.asarray([1, 2, 3, 4, 5]),
+                    "area": np.asarray([10, 20, 30, 40, 50]),
+                }
+            ],
+            None,
+            id="minimum size is None",
+        ),
+    ],
+)
+def test_remove_small_ares_from_region_props(
+    sliced_region_props: list[dict[str, npt.NDArray]],
+    minimum_size: float,
+    snapshot,
+) -> None:
+    """Test for `remove_small_ares_from_region_props()`."""
+    assert (
+        slicer.remove_small_areas_from_region_props(sliced_region_props, minimum_size)
+        == snapshot
+    )
+
+
+@pytest.mark.parametrize(
     ("array", "scaling", "binary", "expected"),
     [
         pytest.param(

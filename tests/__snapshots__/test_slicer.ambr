@@ -1445,6 +1445,30 @@
     array([25.]),
   ])
 # ---
+# name: test_remove_small_ares_from_region_props[minimum size is None]
+  list([
+    dict({
+      'area': array([10, 20, 30, 40, 50]),
+      'label': array([1, 2, 3, 4, 5]),
+    }),
+  ])
+# ---
+# name: test_remove_small_ares_from_region_props[nothing to remove]
+  list([
+    dict({
+      'area': array([10, 20, 30, 40, 50]),
+      'label': array([1, 2, 3, 4, 5]),
+    }),
+  ])
+# ---
+# name: test_remove_small_ares_from_region_props[remove 2]
+  list([
+    dict({
+      'area': array([30, 40, 50]),
+      'label': array([3, 4, 5]),
+    }),
+  ])
+# ---
 # name: test_segment_slices[pyramid height array (2 layers)]
   '''
   [[[0 0]
