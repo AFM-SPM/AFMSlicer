@@ -10,7 +10,7 @@ import numpy as np
 import numpy.typing as npt
 import pandas as pd
 from loguru import logger
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field
 from pydantic.dataclasses import dataclass
 from topostats.classes import TopoStats
 
@@ -94,33 +94,95 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
     # We may need to set a default_factory see
     # https://stackoverflow.com/questions/70306311/pydantic-initialize-numpy-ndarray
     # https://docs.pydantic.dev/latest/concepts/dataclasses/
-    layers: npt.NDArray[np.float64] | None = None
-    sliced_array: npt.NDArray[np.float64] | None = None
-    sliced_mask: npt.NDArray[np.bool] | None = None
-    sliced_segments: npt.NDArray[np.int32] | None = None
-    sliced_segments_clean: npt.NDArray[np.int32] | None = None
-    sliced_region_properties: list[Any] | None = None
-    sliced_clean_region_properties: list[Any] | None = None
-    pores_per_layer: list[int] | None = None
-    segment_method: str | None = None
-    minimum_size: int | float | None = None
-    min_height: float | None = None
-    max_height: float | None = None
-    slices: int | None = None
-    full_width_half_max: tuple[int, int] | None = None
-    fig_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_log_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_area_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_log_area_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    area_by_layer: list[list[float]] | None = None
-    cumulative_area_by_layer: list[pd.DataFrame] | None = None
-    hcfa: pd.DataFrame | None = None
-    pores_per_layer_mean: float | None = None
-    pores_per_layer_std: float | None = None
-    layer_max_pores: int | None = None
-    statistics: pd.DataFrame | None = None
-    afmslicer_version: str | None = None
-    # slice_max_pores: dict[str, int | float] | None = None
+    layers: npt.NDArray[np.float64] | None = Field(
+        default=None,
+        description="Heights at which slices are taken ((max - min) / layers).",
+    )
+    sliced_array: npt.NDArray[np.float64] | None = Field(
+        default=None,
+        description="Three dimensional array of ``slices`` of the original ``image``.",
+    )
+    sliced_mask: npt.NDArray[np.bool] | None = Field(default=None, description="")
+    sliced_segments: npt.NDArray[np.int32] | None = Field(default=None, description="")
+    sliced_segments_clean: npt.NDArray[np.int32] | None = Field(
+        default=None, description=""
+    )
+    sliced_region_properties: list[Any] | None = Field(
+        default=None, description="List of region properties on each layer."
+    )
+    sliced_clean_region_properties: list[Any] | None = Field(
+        default=None, description=""
+    )
+    pores_per_layer: list[int] | None = Field(
+        default=None, description="Number of pores per layer"
+    )
+    segment_method: str | None = Field(
+        default=None, description="Method of segmentation."
+    )
+    minimum_size: int | float | None = Field(
+        default=None,
+        description="Minimum size of objects to retain in nano-metres squared.",
+    )
+    min_height: float | None = Field(
+        default=None,
+        description="Minimum height in scan. If image has been flattened this reflects the height in the flattened"
+        "image, otherwise it is the original images maximum height.",
+    )
+    max_height: float | None = Field(
+        default=None,
+        description="Maximum height in scan. If image has been flattened this reflects the height in the flattened"
+        "image, otherwise it is the original images maximum height.",
+    )
+    slices: int | None = Field(default=None, description="Number of slices to take.")
+    full_width_half_max: tuple[int, int] | None = Field(
+        default=None,
+        description="Tuple of the layers covered by the Full Width Half Max.",
+    )
+    fig_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of objects per layer."
+    )
+    fig_log_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the logarithm of objects per layer."
+    )
+    fig_area_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the area per layer."
+    )
+    fig_log_area_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the logarithm of area per layer."
+    )
+    area_by_layer: list[list[float]] | None = Field(
+        default=None, description="List of lists of area of objects in each layer."
+    )
+    cumulative_area_by_layer: list[pd.DataFrame] | None = Field(
+        default=None, description="list of dataframe of cumulative area by layer."
+    )
+    hcfa: pd.DataFrame | None = Field(
+        default=None,
+        description="Dataframe of Half-Cumulative Fraction by Area (HCFA) for each layer.",
+    )
+    pores_per_layer_mean: float | None = Field(
+        default=None, description="Mean number of pores per layer."
+    )
+    pores_per_layer_std: float | None = Field(
+        default=None, description="Standard deviation of pores per layer."
+    )
+    layer_max_pores: int | None = Field(
+        default=None,
+        description="List of the maximum feret distance of each object within a given layer.",
+    )
+    statistics: pd.DataFrame | None = Field(
+        default=None,
+        description=(
+            "Data frame of statistics about each pore on each layer. At a bare minimum it will contain the ``area`` of"
+            "each pore."
+        ),
+    )
+
+    afmslicer_version: str | None = Field(
+        default=__version__,
+        description="AFMSlicer version the object was created using.",
+    )
+    slice_max_pores: dict[str, int | float] | None = Field(default=None, description="")
 
     def __post_init__(self) -> None:
         """
