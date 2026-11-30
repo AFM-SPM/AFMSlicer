@@ -322,7 +322,7 @@ def region_properties_by_slices(
 
 def mask_small_artefacts(
     labelled_array: npt.NDArray[np.int32],
-    properties: dict[str, npt.NDArray],
+    properties: list[dict[str, npt.NDArray]],
     minimum_size: float,
 ) -> npt.NDArray[np.int32]:
     """
@@ -331,7 +331,7 @@ def mask_small_artefacts(
     Parameters
     ----------
     labelled_array : npt.NDArray[np.int32]
-        A three-dimensional array with labelled regions.
+        A single masked layer.
     properties : list[dict[str, npt.NDArray]]
         The properties of labelled objects for each layer.
     minimum_size : float
@@ -342,18 +342,18 @@ def mask_small_artefacts(
     npt.NDArray[np.int32]
         Masked array with labelled regions smaller than ``minimum_size`` masked.
     """
+    if not isinstance(labelled_array, np.ma.MaskedArray):
+        error_msg = f"'labelled_array' is not masked : {type(labelled_array)=}"
+        raise TypeError(error_msg)
     assert len(labelled_array.shape) == 2, (
         "The labelled array should only have two dimensions."
     )
-    masked_array = np.ma.MaskedArray(
-        labelled_array, mask=np.zeros_like(labelled_array, dtype=bool), copy=True
-    )
-    for region, prop in enumerate(properties, start=1):
-        if prop.area <= np.float64(minimum_size):  # type: ignore[attr-defined]
-            masked_array.mask = np.where(
-                masked_array.data == region, True, masked_array.mask
+    for label, area in zip(properties["label"], properties["area"], strict=True):
+        if area <= np.float64(minimum_size):  # type: ignore[attr-defined]
+            labelled_array.mask = np.where(
+                labelled_array.data == label, True, labelled_array.mask
             )
-    return masked_array
+    return labelled_array
 
 
 def mask_small_artefacts_all_layers(

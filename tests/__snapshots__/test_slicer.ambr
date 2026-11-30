@@ -299,6 +299,182 @@
     [0 0 0 0 0]]]
   '''
 # ---
+# name: test_mask_small_artefacts[min size 1]
+  '''
+  [[False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False  True False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]]
+  '''
+# ---
+# name: test_mask_small_artefacts[min size 2]
+  '''
+  [[False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True False  True False False False False False False False False
+    False False False False False False False False]
+   [False False False  True False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False  True False  True False]
+   [False False False False False False False False False False False False
+    False False False False  True False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]]
+  '''
+# ---
+# name: test_mask_small_artefacts[min size 42]
+  '''
+  [[False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True False  True False  True False  True  True False  True  True
+    False  True  True False  True  True  True False]
+   [False False False  True False  True False  True  True False  True  True
+    False  True  True False  True  True  True False]
+   [False False False False False  True False False False False  True False
+    False  True  True False  True  True  True False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True  True  True False  True  True False  True  True False  True
+     True False  True False  True False  True False]
+   [False  True  True  True False  True  True False  True  True False  True
+     True False  True False  True False False False]
+   [False  True  True  True False  True  True False  True False False False
+    False False  True False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True  True  True False False False False False False False False
+    False False False False False False False False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False False False False False False False False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False  True  True  True False False  True  True  True  True  True False
+    False  True  True  True  True  True  True False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]]
+  '''
+# ---
+# name: test_mask_small_artefacts[min size 6]
+  '''
+  [[False False False False False False False False False False False False
+    False False False False False False False False]
+   [False  True False  True False  True False  True  True False  True  True
+    False  True  True False False False False False]
+   [False False False  True False  True False  True  True False  True  True
+    False  True  True False False False False False]
+   [False False False False False  True False False False False  True False
+    False  True  True False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False  True  True False  True  True False  True
+     True False  True False  True False  True False]
+   [False False False False False  True  True False  True  True False  True
+     True False  True False  True False False False]
+   [False False False False False  True  True False  True False False False
+    False False  True False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]
+   [False False False False False False False False False False False False
+    False False False False False False False False]]
+  '''
+# ---
 # name: test_region_properties_by_slices[pyramid array]
   list([
     array([81.]),

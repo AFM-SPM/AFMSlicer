@@ -13,7 +13,7 @@ import numpy.typing as npt
 import pandas as pd
 import pytest
 import yaml
-from skimage.measure import label, regionprops  # pylint: disable=no-name-in-module
+from skimage.measure import label, regionprops_table  # pylint: disable=no-name-in-module
 from topostats.classes import TopoStats
 from topostats.io import LoadScans
 
@@ -1254,12 +1254,22 @@ def fixture_small_artefacts_labelled(
     return label(small_artefacts_array)
 
 
+@pytest.fixture(name="small_artefacts_labelled_masked_array")
+def fixture_small_artefacts_labelled_masked_array(
+    small_artefacts_labelled: npt.NDArray[np.int32],
+) -> npt.NDArray[np.int32]:
+    """Masked array."""
+    return np.ma.MaskedArray(
+        small_artefacts_labelled, mask=np.zeros_like(small_artefacts_labelled)
+    )
+
+
 @pytest.fixture(name="small_artefacts_region_properties")
 def fixture_small_artefacts_region_properties(
     small_artefacts_labelled: npt.NDArray[np.int32],
 ) -> Any:
     """Region properties for ``small_artefacts_array``."""
-    return regionprops(small_artefacts_labelled)
+    return regionprops_table(small_artefacts_labelled, properties=["label", "area"])
 
 
 @pytest.fixture
