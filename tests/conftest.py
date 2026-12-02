@@ -561,13 +561,6 @@ def pyramid_array_sliced_mask_segment() -> npt.NDArray[np.float64]:
 
 
 @pytest.fixture
-def pyramid_sliced_segments_clean_5() -> npt.NDArray:
-    """Sliced segments after cleaning for five layer pyramid."""
-    with np.load(RESOURCES_SLICER / "pyramid_sliced_segments_clean_5.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
 def pyramid_height_array_5(
     pyramid_array: npt.NDArray[np.int32],
 ) -> npt.NDArray[np.int32]:
@@ -594,41 +587,6 @@ def pyramid_sliced_clean_region_properties_5() -> Any:
         mode="rb",
     ) as f:
         return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_height_array_2(
-    pyramid_array: npt.NDArray[np.int32],
-) -> npt.NDArray[np.int32]:
-    """Repeated layers (n = 2) of the ``pyramid_array``."""
-    array = pyramid_array.copy()
-    return np.repeat(array[:, :, np.newaxis], 2, axis=2)
-
-
-@pytest.fixture
-def pyramid_sliced_region_properties_2() -> Any:
-    """Region properties for slices of pyramid with two layers."""
-    with Path.open(  # pylint: disable=unspecified-encoding
-        RESOURCES_SLICER / "pyramid_sliced_region_properties_2.pkl",
-        mode="rb",
-    ) as f:
-        return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_sliced_clean_region_properties_2() -> Any:
-    """Region properties for cleaned slices of pyramid with two layers."""
-    with Path.open(  # pylint: disable=unspecified-encoding
-        RESOURCES_SLICER / "pyramid_sliced_clean_region_properties_2.pkl",
-        mode="rb",
-    ) as f:
-        return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_array_volume() -> npt.NDArray[np.float64]:
-    """Array of the volume of the pyramid test object."""
-    return np.asarray([165])
 
 
 @pytest.fixture
@@ -963,13 +921,6 @@ def afmslicer_sample1_sliced_segment() -> npt.NDArray[np.float64]:
 
 
 @pytest.fixture
-def afmslicer_sample1_segments_clean() -> npt.NDArray:
-    """Sliced segments after cleaning for sample 1."""
-    with np.load(RESOURCES_SLICER / "afmslicer_sample1_segments_clean.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
 def afmslicer_sample1_region_properties() -> Any:
     """Region properties for slices of sample1."""
     with Path.open(  # pylint: disable=unspecified-encoding
@@ -1080,13 +1031,6 @@ def afmslicer_sample2_sliced_mask() -> npt.NDArray[np.int32]:
 def afmslicer_sample2_sliced_segment() -> npt.NDArray[np.float64]:
     """Sample 2 sliced."""
     with np.load(RESOURCES_SLICER / "afmslicer_sample2_sliced_segment.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
-def afmslicer_sample2_segments_clean() -> npt.NDArray:
-    """Sliced segments after cleaning for sample 2."""
-    with np.load(RESOURCES_SLICER / "afmslicer_sample2_segments_clean.npz") as data:
         return data["arr_0"]
 
 

@@ -125,7 +125,6 @@ def test_AFMSlicer(
         "sliced_array_fixture",
         "sliced_mask_fixture",
         "sliced_segments_fixture",
-        "sliced_segments_clean_fixture",
         "sliced_region_properties_fixture",
         "pixel_to_nm_scaling",
     ),
@@ -142,7 +141,6 @@ def test_AFMSlicer(
             "pyramid_height_array_5",
             "pyramid_array_sliced_mask_segment",
             "pyramid_segment_label_5",
-            "pyramid_sliced_segments_clean_5",
             "pyramid_sliced_region_properties_5",
             1.0,
             id="basic",
@@ -159,7 +157,6 @@ def test_AFMSlicer(
             "afmslicer_sample1_sliced",
             "afmslicer_sample1_sliced_mask",
             "afmslicer_sample1_sliced_segment",
-            "afmslicer_sample1_segments_clean",
             "afmslicer_sample1_region_properties",
             39.0625,
             id="sample1 layers=5",
@@ -178,7 +175,6 @@ def test_AFMSlicer(
             "afmslicer_sample2_sliced",
             "afmslicer_sample2_sliced_mask",
             "afmslicer_sample2_sliced_segment",
-            "afmslicer_sample2_segments_clean",
             "afmslicer_sample2_region_properties",
             0.625,
             id="sample2 layers=5",
@@ -197,7 +193,6 @@ def test_slice_image(
     sliced_array_fixture: str,
     sliced_mask_fixture: str,
     sliced_segments_fixture: str,
-    sliced_segments_clean_fixture: str,
     sliced_region_properties_fixture: str,
     pixel_to_nm_scaling: float,
     request,
@@ -209,7 +204,6 @@ def test_slice_image(
     sliced_array = request.getfixturevalue(sliced_array_fixture)
     sliced_mask = request.getfixturevalue(sliced_mask_fixture)
     sliced_segments = request.getfixturevalue(sliced_segments_fixture)
-    sliced_segments_clean = request.getfixturevalue(sliced_segments_clean_fixture)
     assert isinstance(afmslicer_object, AFMSlicer)
     assert isinstance(afmslicer_object.config, dict)
     assert afmslicer_object.filename == filename
@@ -222,14 +216,12 @@ def test_slice_image(
     np.testing.assert_array_almost_equal(afmslicer_object.layers, layers)
     assert afmslicer_object.sliced_array.shape == sliced_array.shape
     np.testing.assert_array_equal(afmslicer_object.sliced_array, sliced_array)
-    assert afmslicer_object.sliced_mask.shape == sliced_mask.shape
-    np.testing.assert_array_equal(afmslicer_object.sliced_mask, sliced_mask)
+    assert afmslicer_object.sliced_binary.shape == sliced_mask.shape
+    np.testing.assert_array_equal(afmslicer_object.sliced_binary, sliced_mask)
     assert afmslicer_object.pixel_to_nm_scaling == pixel_to_nm_scaling
     assert afmslicer_object.sliced_segments.shape == sliced_segments.shape
     np.testing.assert_array_equal(afmslicer_object.sliced_segments, sliced_segments)
-    np.testing.assert_array_equal(
-        afmslicer_object.sliced_segments_clean, sliced_segments_clean
-    )
+    np.testing.assert_array_equal(afmslicer_object.sliced_segments, sliced_segments)
     # np.savez_compressed(
     #     RESOURCES_SLICER / f"{sliced_segments_clean_fixture}.npz",
     #     afmslicer_object.sliced_segments_clean,
@@ -245,7 +237,6 @@ def test_slice_image(
         "afmslicer_sample1_region_properties",
         "afmslicer_sample2_region_properties",
     }:
-        print(f"\n{sliced_region_properties_fixture=}\n")
         assert afmslicer_object.sliced_region_properties == snapshot
     # Check plots
     assert isinstance(afmslicer_object.fig_objects_per_layer, tuple)
@@ -278,23 +269,3 @@ def test_slice_image_value_error(
         match=error_message,
     ):
         assert afmslicer_object.slice_image()
-
-
-@pytest.mark.parametrize(
-    ("afmslicer_fixture", "error"),
-    [
-        pytest.param("afmslicer_basic", TypeError, id="type error"),
-        pytest.param(
-            "sample1_spm",
-            AttributeError,
-            id="attribute error",
-        ),
-    ],
-)
-def test_create_statistics_dictionary_errors(
-    afmslicer_fixture: str, error, request
-) -> None:
-    """Test create_statistics_dictionary() raises errors."""
-    afmslicer_object = request.getfixturevalue(afmslicer_fixture)
-    with pytest.raises(error):
-        assert afmslicer_object._extract_statistics()

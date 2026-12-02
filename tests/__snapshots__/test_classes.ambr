@@ -1,0 +1,25 @@
+# serializer version: 1
+# name: test_slice_image[basic]
+  list([
+    dict({
+      'area': array([81.]),
+      'label': array([1]),
+    }),
+    dict({
+      'area': array([49.]),
+      'label': array([1]),
+    }),
+    dict({
+      'area': array([25.]),
+      'label': array([1]),
+    }),
+    dict({
+      'area': array([9.]),
+      'label': array([1]),
+    }),
+    dict({
+      'area': array([1.]),
+      'label': array([1]),
+    }),
+  ])
+# ---

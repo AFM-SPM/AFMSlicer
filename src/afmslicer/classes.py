@@ -30,64 +30,8 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
     Class for AFMSlicer data and attributes.
 
     The class inherits ``TopoStats`` class and has all of its attributes such as ``image``, ``image_original``,
-    ``filename`` and ``pixel_to_nm_scaling`` which are used (as well as others which are not used such as
+    ``filename`` and ``pixel_to_nm_scaling`` which are required (as well as others which are not used such as
     ``grain_crops``).
-
-    Attributes
-    ----------
-    image : npt.NDArray[np.float64]
-        Two-dimensional array of heights after filtering/flattening.
-    image_original : npt.NDArray[np.float64]
-        Two-dimensional array of original heights.
-    filename : str
-        Image filename.
-    pixel_to_nm_scaling : float
-        Pixel to nano-metre scaling factor.
-    layers : npt.NDArray[np.float64], optional
-        The boundaries of heights for sliced layers to be taken through the original image.
-    sliced_array : npt.NDArray[np.float64], optional
-        Three dimensional array of ``slices`` of the original ``image``.
-    sliced_mask : npt.NDArray[bool], optional
-        A three dimensional array of ``slices`` where each layer is a mask for the heights given in ``layers``.
-    sliced_segments : npt.NDArray[np.int32]
-        A three dimensional array of ``slices`` where each layer has been segmented.
-    sliced_segments_clean : npt.NDArray[np.int32]
-        A three dimensional array of ``slices`` where small objects have been masked. The threshold for masking comes
-        from the configuration file under ``slicing.minimum_size`` and is ``8000`` nanometres squared by default.
-    sliced_region_properties : list[list[Any]]
-        A list of ``region_props`` for each object in each layer. There is one list for each layer.
-    segment_method : str, optional
-        Method for segmenting individual layers.
-    min_height : float, optional
-        Minimum height. Determined from the data if not provided.
-    max_height : float, optional
-        Maximum height. Determined from the data if not provided.
-    slices : int, optional
-        The number of slices taken through the image between the ``min_height`` and ``max_height``.
-    full_width_half_max : tuple[int, int]
-        The lower and upper bound of the Full Width Half Max from the distribution of the number of pores per
-        layer. Used to select the layers whose areas are of interest and are plotted.
-    fig_objects_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the number of objects.
-    fig_log_objects_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the log number of objects.
-    fig_area_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the total area of objects.
-    fig_log_area_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the log of the total area of objects.
-    area_by_layer : list[list[float]], optional
-        List of the area of each object within a given layer.
-    cumulative_area_by_layer : pd.DataFrame, optional
-        List of pandas dataframes of the sorted area, cumulative sum and cumulative fraction.
-    hcfa : pd.DataFrame, optional
-        Pandas dataframes of the Half Cumulative Fraction of the total Area for each layer.
-    centroid_by_layer : list[list[tuple[float, float]]], optional
-        List of the centroid (as a tuple) of each object within a given layer.
-    feret_maximum_by_layer : list[list[float]], optional
-        List of the maximum feret distance of each object within a given layer.
-    statistics : pd.DataFrame
-        Data frame of statistics about each pore on each layer. At a bare minimum it will contain the ``area`` of each
-        pore, but optionally can contain the ``feret_max_diameter`` and ``centroid`` coordinates of each pore.
     """
 
     # We may need to set a default_factory see
@@ -101,19 +45,28 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         default=None,
         description="Three dimensional array of ``slices`` of the original ``image``.",
     )
-    sliced_mask: npt.NDArray[np.bool] | None = Field(default=None, description="")
-    sliced_segments: npt.NDArray[np.int32] | None = Field(default=None, description="")
-    sliced_segments_clean: npt.NDArray[np.int32] | None = Field(
-        default=None, description=""
+    sliced_binary: npt.NDArray[np.bool] | None = Field(
+        default=None,
+        description=(
+            "Three dimensional binary array. Each ``slice`` is dichotomised as to whether the object is present or not"
+            " in that slice based on the height range and required number of slices."
+        ),
+    )
+    sliced_segments: npt.NDArray[np.int32] | None = Field(
+        default=None,
+        description="Three dimensional array of labelled segments in each layer. A segment is a unique contiguous "
+        "region. This is a numpy masked array so small artefacts can be masked.",
     )
     sliced_region_properties: list[Any] | None = Field(
-        default=None, description="List of region properties on each layer."
+        default=None, description="List of region properties (area) of each layer."
     )
     sliced_region_properties_clean: list[Any] | None = Field(
-        default=None, description=""
+        default=None,
+        description="Region properties (area) after having removed small artefacts.",
     )
     pores_per_layer: list[int] | None = Field(
-        default=None, description="Number of pores per layer"
+        default=None,
+        description="Number of pores per layer after having removed small artefacts.",
     )
     segment_method: str | None = Field(
         default=None, description="Method of segmentation."
@@ -258,7 +211,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         # Update heights after flattening
         self.update_heights()
         # Mask each layer
-        self.sliced_mask = slicer.to_binary(
+        self.sliced_binary = slicer.to_binary(
             stacked_array=self.sliced_array,
             slices=self.slices,
             layers=self.layers,
@@ -268,7 +221,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         logger.debug(f"[{self.filename}] : Mask created 👹")
         # Detect segments within each slice
         self.sliced_segments = slicer.segment_slices(
-            self.sliced_mask,
+            self.sliced_binary,
             method=self.segment_method,
         )
         logger.debug(f"[{self.filename}] : Slices segmented")
@@ -281,12 +234,13 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         )
         logger.debug(f"[{self.filename}] : Region properties calculated")
         # Mask small objects
+        # ns-rse : Deliberately opted to add new attributes with the suffix `_clean` rather than mask region
         # ns-rse 2026-12-01 : Can we just reassign this to `self.sliced_segments` given we are using masks? What is the
         # benefit of keeping a copy? None I don't think, if doing so we should then recalculate the region properties
         # rather than clean them but that then incurs another pass over every layer and call to
         # skimage.measure.regionprops_table() which is expensive when we have already done this once ⚖️
         if self.minimum_size and self.minimum_size > 0:
-            self.sliced_segments_clean = slicer.mask_small_artefacts_all_layers(
+            self.sliced_segments = slicer.mask_small_artefacts_all_layers(
                 labelled_array=self.sliced_segments,
                 properties=self.sliced_region_properties,
                 minimum_size=self.minimum_size,
@@ -304,20 +258,19 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
                 f"[{self.filename}] : Small artefacts removed from region properties"
             )
         else:
-            self.sliced_segments_clean = self.sliced_segments
             self.sliced_region_properties_clean = self.sliced_region_properties
             logger.debug(
                 f"[{self.filename}] : Minimum size is {self.minimum_size}, small artefacts can not be masked"
             )
-        # ns-rse 2026-11-30 - Pretty sure we can removed self.sliced_segments_clean as we are now using masked arrays
-        # throughout and so self.sliced_segments should be dropped in instead
+        # ns-rse 2026-12-02 - However we use the self.sliced_region_properties_clean as we want to exclude areas for
+        # small regions and avoid having to recalculate all areas.
         # Count the number of pores per layer
         self.pores_per_layer = statistics.count_pores(
-            sliced_region_properties=self.sliced_region_properties,
+            sliced_region_properties=self.sliced_region_properties_clean,
             minimum_size=self.minimum_size,
         )
         self.statistics = statistics.create_statistics_df(
-            sliced_region_properties=self.sliced_region_properties
+            sliced_region_properties=self.sliced_region_properties_clean
         )
         self.statistics.rename(columns={"label": "pore"}, inplace=True)  # noqa: PD002
 
@@ -325,7 +278,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         if self.config["plotting"]["plot_layers"]:
             # Plot all segmented layers
             plotting.plot_all_layers(
-                array=self.sliced_segments_clean,
+                array=self.sliced_segments,
                 img_name=self.filename,
                 outdir=self.config["output_dir"],
                 format=self.config["plotting"]["format"],
@@ -334,7 +287,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         if self.config["plotting"]["plot_gif"]:
             # Create a GIF of all layers
             plotting.generate_gif(
-                sliced_segments=self.sliced_segments_clean,
+                sliced_segments=self.sliced_segments,
                 outdir=self.config["output_dir"],
                 img_name=self.filename,
                 duration=self.config["plotting"]["gif_duration"],
