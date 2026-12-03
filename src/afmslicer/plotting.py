@@ -295,3 +295,15 @@ def generate_gif(
         loop=loop,
     )
     logger.info(f"GIF saved to : {outdir}/{img_name}.gif")
+
+
+def plot_hcfa(
+    df: pd.DataFrame,
+    title: str = "HCFA",
+    x: str = "layer",
+    y: str = "cumulative_fraction",
+    xtitle: str = "Layer",
+    ytitle: str = "Cumulative Fraction",
+):
+    ax = df.plot(x=x, y=y, title=title)
+    return ax.get_figure()

@@ -39,6 +39,7 @@ dependencies = [
   "pydantic",
   "schema",
   "tqdm",
+  "matplotlib>=3.11.1",
 ]
 
 [project.urls]

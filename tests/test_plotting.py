@@ -7,6 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
+import pandas as pd
 import pytest
 
 from afmslicer import plotting, slicer, statistics
@@ -438,4 +439,16 @@ def test_plot_area_by_layer(
         img_name=img_name,
         format=format,
     )
+    return fig
+
+
+@pytest.mark.mpl_image_compare(baseline_dir="__mpl_snapshots__")
+def test_plot_hcfa():
+    df = pd.DataFrame(
+        {
+            "layer": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            "cumulative_fraction": [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1],
+        }
+    )
+    fig = plotting.plot_hcfa(df=df)
     return fig
