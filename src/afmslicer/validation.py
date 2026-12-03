@@ -76,8 +76,6 @@ AFMSLICER_CONFIG_SCHEMA = Schema(
             "area": bool,
             "fraction": lambda n: 0 < n <= 1.0,
             "minimum_size": lambda n: n >= 1,
-            "centroid": bool,
-            "feret_maximum": bool,
             "area_thresholds": {
                 "low": And(
                     Use(int),

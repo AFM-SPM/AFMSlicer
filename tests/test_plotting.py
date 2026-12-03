@@ -346,6 +346,7 @@ def test_plot_pores_by_layer(
     """Test for ``plot_pores_by_layer()``."""
     if objects_per_layer is not None:
         labelled_array = request.getfixturevalue(sliced_labels_fixture)
+        print(f"\n{labelled_array=}\n")
         spacing = (
             request.getfixturevalue(scaling_fixture)
             if isinstance(scaling_fixture, str)
@@ -357,6 +358,7 @@ def test_plot_pores_by_layer(
         pores_per_layer = statistics.count_pores(
             sliced_region_properties=sliced_region_properties
         )
+        print(f"\n{pores_per_layer=}\n")
         np.testing.assert_array_equal(pores_per_layer, objects_per_layer)
     else:
         pores_per_layer = sliced_labels_fixture  # type: ignore[assignment]

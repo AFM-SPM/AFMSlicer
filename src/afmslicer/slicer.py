@@ -8,14 +8,14 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 from loguru import logger
-from skimage.measure import label, regionprops  # pylint: disable=no-name-in-module
+from skimage import measure  # pylint: disable=no-name-in-module
 from skimage.segmentation import (  # pylint: disable=no-name-in-module
     clear_border,
     watershed,
 )
 
 
-def mask_slices(
+def to_binary(
     stacked_array: npt.NDArray[np.float64],
     slices: int | None = None,
     layers: npt.NDArray | None = None,
@@ -23,11 +23,13 @@ def mask_slices(
     max_height: np.float64 | None = None,
 ) -> npt.NDArray[bool]:
     """
-    Convert a three-dimensional sliced array into masks based.
+    Convert a three-dimensional sliced array of heights into binary arrays.
 
-    A three-dimensional array is converted to masked layers where each layer indicates whether a position in the
-    two-dimensional cross-section is above the threshold for that layer. Thresholds are determined from the data itself
-    if not explicitly provided.
+    A three-dimensional array of heights is converted to binary where each layer indicates whether a position in the
+    two-dimensional cross-section is above the threshold for that layer. If not explicitly provided thresholds are
+    determined from the data itself.
+
+    This is a prelude to segmenting each layer to identify objects.
 
     Parameters
     ----------
@@ -45,7 +47,7 @@ def mask_slices(
     Returns
     -------
     npt.NDArray[bool]
-        Three-dimensional array of masks.
+        Three-dimensional binary array.
     """
     slices = stacked_array.shape[2] if slices is None else slices
     min_height = np.min(stacked_array) if min_height is None else min_height
@@ -61,9 +63,45 @@ def mask_slices(
     return sliced_mask
 
 
+def mask_array(
+    array: npt.NDArray[np.float64],
+    mask: npt.NDArray[np.bool] | None = None,
+    fill_value: int = 0,
+) -> npt.NDArray[np.float64]:
+    """
+    Make a masked copy of an array.
+
+    Parameters
+    ----------
+    array : npt.NDArray[np.float64]
+        Array to be masked.
+    mask : npt.NDArray[np.bool], optional
+        Mask to apply to data.
+    fill_value : int
+        Value to use for masked points, defaults to ``0`` and shouldn't need changing.
+
+    Returns
+    -------
+    npt.NDArray[np.float64]
+        ``MaskedArray`` of original ``array``. If no mask is supplied the mask is ``None``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from afmslicer import slicer
+    >>>
+    >>> array = np.asarray([[1.0, 2.0], [2.0, 1.0]], dtype=np.float64)
+    >>> masked_array = mask_array(array=array)
+    >>> mask = np.asarray([[False, True], [True, False]], dtype=np.bool)
+    >>> masked_array = mask_array(array=array, mask=mask)
+    """
+    mask = None if mask is None else mask
+    return np.ma.MaskedArray(data=array, mask=mask, fill_value=fill_value)
+
+
 def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.float64]:
     """
-    Convert a two-dimensional array to a three-dimensional stacked array with copies of the original in each layer.
+    Convert a two-dimensional array of heights to a three-dimensional masked array.
 
     Parameters
     ----------
@@ -75,7 +113,8 @@ def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.floa
     Returns
     -------
     npt.NDArray[np.float64]
-        Expanded numpy array with the original two-dimensional array copied ``slices`` in the third dimension.
+        Expanded numpy array to three dimensions as `numpy masked array
+        <https://numpy.org/doc/stable/reference/maskedarray.html`_ .
 
     Examples
     --------
@@ -94,6 +133,7 @@ def slicer(heights: npt.NDArray[np.float64], slices: int) -> npt.NDArray[np.floa
         [8, 8],
         [9, 9]]])
     """
+    heights = mask_array(array=heights)
     return np.repeat(
         heights[
             :,
@@ -144,12 +184,9 @@ def segment(
     npt.NDArray
         Labelled array of objects.
     """
-    if method is None:
-        method = "label"
-        # logger.info("No segmentation method specified, defaulting to 'label'.")
+    method = "label" if method is None else method
     if tidy_border:
         array = clear_border(array)
-        # logger.info("")
     segmenter = _get_segments(method)
     return segmenter(array, **kwargs)
 
@@ -224,7 +261,7 @@ def _label(array: npt.NDArray[np.int32], **kwargs) -> npt.NDArray[np.int32]:
     npt.NDArray[np.int32]
         Labelled image.
     """
-    return label(array, **kwargs).astype(np.int32)
+    return measure.label(array, **kwargs).astype(np.int32)
 
 
 def segment_slices(
@@ -252,33 +289,9 @@ def segment_slices(
     return array
 
 
-def calculate_region_properties(array: npt.NDArray[np.int32], spacing: float) -> Any:
-    """
-    Calculate the region properties on a segmented array.
-
-    The arrays can be either individual slices from a three-dimensional image or the full three-dimensional array
-    itself. If the later then the resulting attribute ``area`` will be a "volume". By including the ``spacing``
-    argument, which should be the ``pixel_to_nm_scaling`` attribute of the ``AFMSlicer`` object the area/volume is
-    in the actual units measured rather than pixels.
-
-    Parameters
-    ----------
-    array : npt.NDArray
-        Array of labelled regions.
-    spacing : float
-        Pixel to nm scaling.
-
-    Returns
-    -------
-    list[RegionProperties]
-        A list of ``RegionProperties``.
-    """
-    return regionprops(array.astype(np.int8), spacing=spacing)
-
-
 def region_properties_by_slices(
-    array: npt.NDArray[np.int32], spacing: float
-) -> list[Any]:
+    array: npt.NDArray[np.int32], spacing: float, properties: list[str] | None = None
+) -> list[dict[str, npt.NDArray]]:
     """
     Calculate region properties for each layer in a three-dimensinoal sliced array.
 
@@ -288,30 +301,32 @@ def region_properties_by_slices(
         Three-dimensional sliced and labelled array.
     spacing : float
         Pixel to nanometer scaling.
+    properties : list[str], optional
+        List of properties to calculate (see `Scikit Image Region Properties Note
+        <https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.regionprops>_`). Should include
+        ``label`` and defaults to ``['label', 'area']``.
 
     Returns
     -------
-    dict[int, Any]
-        Dictionary of ``regionprops`` calculated using skimage.
+    list[dict[str, npt.NDArray]]
+        List of dictionaries from ``regionprops_tables()`` calculated using skimage.
     """
-
+    properties = ["label", "area"] if properties is None else properties
     slice_properties = []
     for layer in range(array.shape[2]):
         slice_properties.append(
-            regionprops(array[:, :, layer].astype(np.int32), spacing=spacing)
+            measure.regionprops_table(
+                array[:, :, layer].astype(np.int32),
+                properties=properties,
+                spacing=spacing,
+            )
         )
     return slice_properties
 
 
-# def classify_pores(thresholds: dict) -> npt.NDArray:
-#     """
-#     Classify pores based on size.
-#     """
-
-
 def mask_small_artefacts(
     labelled_array: npt.NDArray[np.int32],
-    properties: dict[int, Any],
+    properties: list[dict[str, npt.NDArray]],
     minimum_size: float,
 ) -> npt.NDArray[np.int32]:
     """
@@ -320,8 +335,8 @@ def mask_small_artefacts(
     Parameters
     ----------
     labelled_array : npt.NDArray[np.int32]
-        A three-dimensional array with labelled regions.
-    properties : dict[int, Any]
+        A single masked layer.
+    properties : list[dict[str, npt.NDArray]]
         The properties of labelled objects for each layer.
     minimum_size : float
         Minimum size below which labelled regions are removed.
@@ -331,18 +346,18 @@ def mask_small_artefacts(
     npt.NDArray[np.int32]
         Masked array with labelled regions smaller than ``minimum_size`` masked.
     """
+    if not isinstance(labelled_array, np.ma.MaskedArray):
+        error_msg = f"'labelled_array' is not masked : {type(labelled_array)=}"
+        raise TypeError(error_msg)
     assert len(labelled_array.shape) == 2, (
         "The labelled array should only have two dimensions."
     )
-    masked_array = np.ma.MaskedArray(
-        labelled_array, mask=np.zeros_like(labelled_array, dtype=bool), copy=True
-    )
-    for region, prop in enumerate(properties, start=1):
-        if prop.area <= np.float64(minimum_size):  # type: ignore[attr-defined]
-            masked_array.mask = np.where(
-                masked_array.data == region, True, masked_array.mask
+    for label, area in zip(properties["label"], properties["area"], strict=True):
+        if area <= np.float64(minimum_size):  # type: ignore[attr-defined]
+            labelled_array.mask = np.where(
+                labelled_array.data == label, True, labelled_array.mask
             )
-    return masked_array
+    return labelled_array
 
 
 def mask_small_artefacts_all_layers(
@@ -380,6 +395,56 @@ def mask_small_artefacts_all_layers(
             minimum_size=minimum_size,
         )
     return masked_array
+
+
+def remove_small_areas_from_region_props(
+    sliced_region_props: list[dict[str, npt.NDArray]], minimum_size: float
+) -> list[dict[str, npt.NDArray]]:
+    """Remove areas less than minimum size from region properties.
+
+    Parameters
+    ----------
+    sliced_region_props : list[dict[str, npt.NDArray]]
+        List of dictionaries with keys ``label`` and ``area``, each dictionary corresponds to the
+        ``regionprops_table()`` of a slice/layer.
+    minimum_size : int | float
+        Minimum size to retain areas.
+
+    Returns
+    -------
+    list[dict[str, npt.NDArray]]
+        A filtered list of slice/layer region properties with ``label``/``area`` removed where ``area < minimum_size``.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from afmslicer import slicer
+    >>>
+    >>> sliced_region_properties = [
+                {
+                    "label": np.asarray([1, 2, 3, 4, 5]),
+                    "area": np.asarray([10, 20, 30, 40, 50]),
+                }
+            ]
+    >>> minimum_size = 30
+    >>> slicer.remove_small_areas_from_region_properties(sliced_region_properties, minimum_size)
+        [
+            {
+                'area': array([30, 40, 50]),
+                'label': array([3, 4, 5]),
+            },
+        ]
+    """
+    if minimum_size:
+        clean = []
+        for region_props in sliced_region_props:
+            layer_info = {
+                "label": region_props["label"][region_props["area"] >= minimum_size],
+                "area": region_props["area"][region_props["area"] >= minimum_size],
+            }
+            clean.append(layer_info)
+        return clean
+    return sliced_region_props
 
 
 def slice_3d(

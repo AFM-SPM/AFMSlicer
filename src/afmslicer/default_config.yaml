@@ -26,8 +26,6 @@ slicing:
   area: true # Whether to calculate the area of pores on each slice, pretty much always needed!
   fraction: 0.5 # Fraction for extracting cumulative area, typically never needs changing from 0.5
   minimum_size: 20000 # Minimum size in nanometres squared of objects to retain, <= minimum_area are masked & excluded
-  centroid: false # Whether to calculate the centroid of pores on each slice.
-  feret_maximum: false # Whether to calculate the maximum feret distance of pores on each slice
   area_thresholds:
     low: 20
     medium: 500

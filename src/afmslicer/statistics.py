@@ -11,21 +11,36 @@ from scipy.signal import find_peaks, peak_widths
 from scipy.stats import norm
 
 
-def count_pores(sliced_region_properties: list[Any]) -> npt.NDArray[np.int32]:
+def count_pores(
+    sliced_region_properties: list[Any], minimum_size: float | None = None
+) -> npt.NDArray[np.int32]:
     """
     Count the number of ``region_properties``, each of which represents a pore for all layers.
+
+    If ``minimum_size`` is provided then areas less than ``minimum_size`` are _not_ counted.
 
     Parameters
     ----------
     sliced_region_properties : list[Any]
         A list of region properties found on each layer.
+    minimum_size : float, optional
+        Minimum size for inclusion.
 
     Returns
     -------
     npt.NDArray[np.int32]
         A list of the number of region properties detected in each layer.
     """
-    return np.asarray([len(region_props) for region_props in sliced_region_properties])
+    if minimum_size:
+        areas_above_threshold = [
+            # Slice the areas array for those that are >= minimum_size
+            region_props["area"][region_props["area"] >= minimum_size]
+            for region_props in sliced_region_properties
+        ]
+        return np.asarray([len(areas) for areas in areas_above_threshold])
+    return np.asarray(
+        [len(region_props["area"]) for region_props in sliced_region_properties]
+    )
 
 
 def area_pores(sliced_region_properties: list[list[Any]]) -> list[list[float]]:
@@ -43,7 +58,7 @@ def area_pores(sliced_region_properties: list[list[Any]]) -> list[list[float]]:
         A list with the same length as the number of layers, each item is a list of the area of objects within that
         layer.
     """
-    return [[props.area for props in layer] for layer in sliced_region_properties]
+    return [layer["area"] for layer in sliced_region_properties]
 
 
 def sum_area_by_layer(
@@ -109,54 +124,9 @@ def volume_by_layer(
     return np.asarray(areas) * scale
 
 
-def centroid_pores(
+def create_statistics_df(
     sliced_region_properties: list[list[Any]],
-) -> list[list[tuple[float, float]]]:
-    """
-    Extract centroid of objects in each layer.
-
-    Parameters
-    ----------
-    sliced_region_properties : list[Any]
-        A list (one for each layer) of lists which contain the ``region_props`` for each object within that layer.
-
-    Returns
-    -------
-    list[list[float]]
-        A list with the same length as the number of layers, each item is a list of the centroid of objects within that
-        layer.
-    """
-    return [[props.centroid for props in layer] for layer in sliced_region_properties]
-
-
-def feret_diameter_maximum_pores(
-    sliced_region_properties: list[list[Any]],
-) -> list[list[float]]:
-    """
-    Extract the maximum feret diameter of objects in each layer.
-
-    Parameters
-    ----------
-    sliced_region_properties : list[Any]
-        A list (one for each layer) of lists which contain the ``region_props`` for each object within that layer.
-
-    Returns
-    -------
-    list[list[float]]
-        A list with the same length as the number of layers, each item is a list of the maximum feret diameter of
-        objects within that layer.
-    """
-    return [
-        [props.feret_diameter_max for props in layer]
-        for layer in sliced_region_properties
-    ]
-
-
-def create_statistics_dictionary(
-    sliced_region_properties: list[list[Any]],
-    feret_maximum: bool = False,
-    centroid: bool = False,
-) -> dict[int, dict[int, Any]]:
+) -> pd.DataFrame:
     """
     Extract statistics of objects from each layer.
 
@@ -165,27 +135,19 @@ def create_statistics_dictionary(
     sliced_region_properties : list[list[Any]]
         List of lists of region properties, the top level is layer, the nesting within it is each of the objects within
         the layer.
-    feret_maximum : bool
-        Whether to extract the maximum feret distance.
-    centroid : bool
-        Whether to extract the centroid coordinates of the region.
 
     Returns
     -------
-    dict[int, dict[int, Any]]
-        Dictionary of statistics, top-level is the layer/slice through the image, and nested within are statistics for
-        each pore.
+    pd.DataFrame
+        Dataframe of the area of objects in each layer. Index is layer with columns ``label`` and ``area``.
     """
     statistics = {}
     for layer, slice_properties in enumerate(sliced_region_properties):
-        statistics[layer] = {}
-        for pore, props in enumerate(slice_properties):
-            statistics[layer][pore] = {"area": props.area}
-            if feret_maximum:
-                statistics[layer][pore]["feret_diameter_max"] = props.feret_diameter_max
-            if centroid:
-                statistics[layer][pore]["centroid"] = props.centroid
-    return statistics
+        statistics[layer] = pd.DataFrame(
+            slice_properties, index=[[layer] * len(slice_properties["area"])]
+        )
+        statistics[layer].index.name = "layer"
+    return pd.concat(statistics.values())
 
 
 def calculate_pdf(
@@ -293,8 +255,7 @@ def classify_pore_size(
     # Force type as `str`, seems case_when() doesn't enforce new string type in Pandas 3.0.1
     # https://pandas.pydata.org/docs/user_guide/migration-3-strings.html
     df["pore_color"] = df["pore_color"].astype("str")
-    df.index.names = ["image", "layer", "pore"]
-    return df.reset_index()
+    return df
 
 
 def summarise_pores(df: pd.DataFrame, pore_colors: list[str]) -> pd.DataFrame:
@@ -423,7 +384,8 @@ def cumulative_areas(areas: list[npt.NDArray[np.float64]]) -> list[pd.DataFrame]
             ]
     >>> statistics.cumulative_areas(areas)
     """
-    return [cumulative_area(area) for area in areas]
+    # The if clause is required in case there is a layer with zero area
+    return [cumulative_area(area) for area in areas if len(area) > 0]
 
 
 def concatenate_areas(areas: list[pd.DataFrame]) -> pd.DataFrame:

@@ -12,7 +12,6 @@ from pathlib import Path
 from typing import Any
 
 from loguru import logger
-from pydantic import ValidationError
 from topostats.classes import TopoStats
 
 from afmslicer.classes import AFMSlicer
@@ -109,11 +108,11 @@ def filter_scan(
         return (topostats_object.filename, False)
 
 
-# Slicing : slicing_scan() to process a single image, slicing() to process in parallele
+# Slicing : slicing_scan() to process a single image, slicing() to process in parallel
 def slicer_scan(
     topostats_object: TopoStats,
     config: dict[str, Any] | None = None,
-) -> tuple[str, AFMSlicer]:
+) -> tuple[str | None, AFMSlicer]:
     """
     Flatten images and save to ''.topostats''.
 
@@ -139,31 +138,19 @@ def slicer_scan(
     output_dir.mkdir(exist_ok=True)
 
     # Slice Image
-    try:
-        if isinstance(topostats_object, AFMSlicer):
-            topostats_object.slice_image()
-        else:
-            afmslicer_object = AFMSlicer(
-                image=topostats_object.image,
-                image_original=topostats_object.image_original,
-                filename=topostats_object.filename,
-                img_path=topostats_object.img_path,
-                pixel_to_nm_scaling=topostats_object.pixel_to_nm_scaling,
-                **config,
-                config=config,
-            )
-            afmslicer_object.slice_image()
-        logger.info(f"[{afmslicer_object.filename}] Slicing complete 😻")
-        return (afmslicer_object.filename, afmslicer_object)
-
-        # Save the topostats object to .topostats file.
-        # save_topostats_file(
-        #     output_dir=output_dir,
-        #     topostats_object=topostats_object,
-        #     topostats_version=__release__,
-        # )
-    except ValidationError:
-        raise
-    except Exception:  # noqa: BLE001, pylint: disable=broad-exception-caught
-        logger.info(f"[{topostats_object.filename}] Slicing failed 😿")
+    if isinstance(topostats_object, AFMSlicer):
+        topostats_object.slice_image()
+        logger.info(f"[{topostats_object.filename}] Slicing complete 😻")
         return (topostats_object.filename, topostats_object)
+    afmslicer_object = AFMSlicer(
+        image=topostats_object.image,
+        image_original=topostats_object.image_original,
+        filename=topostats_object.filename,
+        img_path=topostats_object.img_path,
+        pixel_to_nm_scaling=topostats_object.pixel_to_nm_scaling,
+        **config,
+        config=config,
+    )
+    afmslicer_object.slice_image()
+    logger.info(f"[{afmslicer_object.filename}] Slicing complete 😻")
+    return (afmslicer_object.filename, afmslicer_object)

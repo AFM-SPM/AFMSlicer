@@ -5,6 +5,11 @@ from __future__ import annotations
 import warnings
 from pathlib import Path
 
+import matplotlib as mpl
+
+mpl.use("Agg")
+# Disable pylint checking of imports as we need to set the backend for Matplotlib before import pyplot
+# pylint: disable=wrong-import-position
 import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
@@ -176,6 +181,7 @@ def plot_pores_by_layer(  # pylint: disable=too-many-positional-arguments,too-ma
         outdir.mkdir(parents=True, exist_ok=True)
         plt.savefig(fname=outdir / outfile, format=format)
         logger.info(f"Image saved to : {outdir!s}/{outfile}")
+        plt.close()
     return (fig, ax)
 
 
@@ -257,6 +263,7 @@ def plot_area_by_layer(  # pylint: disable=too-many-positional-arguments,too-man
         outdir.mkdir(parents=True, exist_ok=True)
         plt.savefig(fname=outdir / outfile, format=format)
         logger.info(f"Image saved to : {outdir}/{outfile}")
+        plt.close()
     return (fig, ax)
 
 

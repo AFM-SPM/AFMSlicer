@@ -105,4 +105,76 @@ end
     If modifying this diagram it is recommended to copy and paste the existing
     code and adjust it in the [mermaid.live][mermaid_live] online tool.
 
+## Slicing Images
+
+```mermaid
+
+CheckFlattened("`Check for flattened image, if none use original.`")
+SlicerSlicer("`**slicer.slicer()**
+                  Duplicate layers`")
+SlicerToBinary("`**slicer.to_binary()**
+                  Convert each layer to binary based on slices & heights`")
+SlicerSegmentSlices("`**slicer.segment_slices()**
+                  Detect unique objects in each layer and label`")
+SlicerRegionPropertiesBySlice("`**slicer.region_properties_by_slice()**
+                  Calculate area of each object in each layer`")
+SlicerMaskSmallArtefactsAllLayers("`**slicer.mask_small_arefacts_all_layers()**
+                  Mask small objects < **minimum_size**`")
+SlicerRemoveSmallAreasFromRegionProps("`**slicer.remove_small_areas_from_region_props()**
+                  Mask small objects < **minimum_size**`")
+StatisticsCountPores("`**statistics.count_pores()**
+                  Count pores per layer (cleaned data) **pores_per_layer**`")
+StatisticsCreateStatisticsDf("`**statistics.create_statistics_df()**
+                  Calculate statistics dataframe of areas (cleaned data)`")
+PlottingPlotAllLayers("`**plotting.plot_all_layers()**
+                  Plot labelled regions for each layer`")
+PlottingGenerateGIF("`**plotting.generate_gif()**
+                  GIF of labelled regions through layers`")
+PlottingPlotPoresByLayer("`**plotting.plot_pores_by_layer()**
+                  Plot the number of objects on each layer`")
+StatisticsCumulativeAreaByLayer("`**statistics.cumulative_areas()**
+                  Order areas and calculate cumulative fraction (within each layer)`")
+StatisticsHCFA("`**statistics.hcfa()**
+                  Half Cumulative Fraction of Area across layers`")
+StatisticsProbabilityDensityFunction("`**statistics.pdf()**
+                  Estimate PDF of number of pores per layer (~Gaussian)`")
+StatisticsFullWidthHalfMax("`**statistics.full_width_half_max()**
+                  Full Width Half Max`")
+PlottingPlotAreaByLayer("`**plotting.plot_area_by_layer**
+                  Plot Area by Layer`")
+PNGSample["`**<filename>_<layer>.png**`"]
+PNGAreaPerLayer["`**<filename>_area_per_layer.png**`"]
+PNGPoresPerLayer["`**<filename>_pores_per_layer.png**`"]
+GIF["`**<filename>.gif**`"]
+CSVCumulativeArea["`**cumulative_area.csv**`"]
+CSVHCFA["`**hcfa.csv**`"]
+CSVStatistics["`**statistics.csv**`"]
+
+flowchart TD
+    CheckFlattened -->|If none use original| SlicerSlicer
+    SlicerSlicer --> SlicerToBinary
+    SlicerToBinary --> SlicerSegmentSlices
+    SlicerSegmentSlices --> SlicerRegionPropertiesBySlice
+    SlicerRegionPropertiesBySlice --> |If minimum_size > 0| SlicerMaskSmallArtefactsAllLayers
+    SlicerRegionPropertiesBySlice --> |If minimum_size > 0| SlicerRemoveSmallAreasFromRegionProps
+    SlicerRemoveSmallAreasFromRegionProps --> StatisticsCountPores
+    SlicerRemoveSmallAreasFromRegionProps --> StatisticsCreateStatisticsDf
+    StatisticsCreateStatisticsDf --> CSVStatistics
+    SlicerMaskSmallArtefactsAllLayers --> PlottingPlotAllLayers
+    PlottingPlotAllLayers --> PNGSample
+    SlicerMaskSmallArtefactsAllLayers --> PlottingGenerateGIF
+    PlottingGenerateGIF --> GIF
+    SlicerMaskSmallArtefactsAllLayers --> StatisticsAreaPores
+    StatisticsCountPores --> PlottingPlotPoresByLayer
+    PlottingPlotPoresByLayer --> PNGPoresPerLayer
+    SlicerRemoveSmallAreasFromRegionProps --> StatisticsCumulativeAreaByLayer
+    StatisticsCumulativeAreaByLayer --> StatisticsHCFA
+    StatisticsHCFA --> CSVHCFA
+    StatisticsAreaPores --> StatisticsProbabilityDensityFunction
+    StatisticsProbabilityDensityFunction --> StatisticsFullWidthHalfMax
+    StatisticsFullWidthHalfMax --> PlottingPlotAreaByLayer
+    PlottingPlotAreaByLayer --> PNGAreaPerLayer
+
+```
+
 [mermaid_live]: https://mermaid.live

@@ -10,14 +10,13 @@ import numpy as np
 import numpy.typing as npt
 import pandas as pd
 from loguru import logger
-from pydantic import ConfigDict
+from pydantic import ConfigDict, Field
 from pydantic.dataclasses import dataclass
 from topostats.classes import TopoStats
 
-from afmslicer import __version__, io, plotting, slicer, statistics
+from afmslicer import __version__, plotting, slicer, statistics
 
 # pylint: disable=too-many-instance-attributes
-# ruff: noqa: TRY203
 
 
 @dataclass(
@@ -31,107 +30,122 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
     Class for AFMSlicer data and attributes.
 
     The class inherits ``TopoStats`` class and has all of its attributes such as ``image``, ``image_original``,
-    ``filename`` and ``pixel_to_nm_scaling`` which are used (as well as others which are not used such as
+    ``filename`` and ``pixel_to_nm_scaling`` which are required (as well as others which are not used such as
     ``grain_crops``).
-
-    Attributes
-    ----------
-    image : npt.NDArray[np.float64]
-        Two-dimensional array of heights after filtering/flattening.
-    image_original : npt.NDArray[np.float64]
-        Two-dimensional array of original heights.
-    filename : str
-        Image filename.
-    pixel_to_nm_scaling : float
-        Pixel to nano-metre scaling factor.
-    layers : npt.NDArray[np.float64], optional
-        The boundaries of heights for sliced layers to be taken through the original image.
-    sliced_array : npt.NDArray[np.float64], optional
-        Three dimensional array of ``slices`` of the original ``image``.
-    sliced_mask : npt.NDArray[bool], optional
-        A three dimensional array of ``slices`` where each layer is a mask for the heights given in ``layers``.
-    sliced_segments : npt.NDArray[np.int32]
-        A three dimensional array of ``slices`` where each layer has been segmented.
-    sliced_segments_clean : npt.NDArray[np.int32]
-        A three dimensional array of ``slices`` where small objects have been masked. The threshold for masking comes
-        from the configuration file under ``slicing.minimum_size`` and is ``8000`` nanometres squared by default.
-    sliced_region_properties : list[list[Any]]
-        A list of ``region_props`` for each object in each layer. There is one list for each layer.
-    segment_method : str, optional
-        Method for segmenting individual layers.
-    min_height : float, optional
-        Minimum height. Determined from the data if not provided.
-    max_height : float, optional
-        Maximum height. Determined from the data if not provided.
-    slices : int, optional
-        The number of slices taken through the image between the ``min_height`` and ``max_height``.
-    full_width_half_max : tuple[int, int]
-        The lower and upper bound of the Full Width Half Max from the distribution of the number of pores per
-        layer. Used to select the layers whose areas are of interest and are plotted.
-    fig_objects_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the number of objects.
-    fig_log_objects_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the log number of objects.
-    fig_area_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the total area of objects.
-    fig_log_area_per_layer : tuple[plt.Figure, plt.Axes], optional
-        Matplotlib figure and axes objects from plotting the layer vs the log of the total area of objects.
-    area_by_layer : list[list[float]], optional
-        List of the area of each object within a given layer.
-    cumulative_area_by_layer : pd.DataFrame, optional
-        List of pandas dataframes of the sorted area, cumulative sum and cumulative fraction.
-    hcfa : pd.DataFrame, optional
-        Pandas dataframes of the Half Cumulative Fraction of the total Area for each layer.
-    centroid_by_layer : list[list[tuple[float, float]]], optional
-        List of the centroid (as a tuple) of each object within a given layer.
-    feret_maximum_by_layer : list[list[float]], optional
-        List of the maximum feret distance of each object within a given layer.
-    statistics : pd.DataFrame
-        Data frame of statistics about each pore on each layer. At a bare minimum it will contain the ``area`` of each
-        pore, but optionally can contain the ``feret_max_diameter`` and ``centroid`` coordinates of each pore.
     """
 
     # We may need to set a default_factory see
     # https://stackoverflow.com/questions/70306311/pydantic-initialize-numpy-ndarray
     # https://docs.pydantic.dev/latest/concepts/dataclasses/
-    layers: npt.NDArray[np.float64] | None = None
-    sliced_array: npt.NDArray[np.float64] | None = None
-    sliced_mask: npt.NDArray[np.bool] | None = None
-    sliced_segments: npt.NDArray[np.int32] | None = None
-    sliced_segments_clean: npt.NDArray[np.int32] | None = None
-    sliced_region_properties: list[Any] | None = None
-    sliced_clean_region_properties: list[Any] | None = None
-    pores_per_layer: list[int] | None = None
-    segment_method: str | None = None
-    minimum_size: int | float | None = None
-    min_height: float | None = None
-    max_height: float | None = None
-    slices: int | None = None
-    full_width_half_max: tuple[int, int] | None = None
-    fig_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_log_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_area_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    fig_log_area_per_layer: tuple[plt.Figure, plt.Axes] | None = None
-    area_by_layer: list[list[float]] | None = None
-    cumulative_area_by_layer: list[pd.DataFrame] | None = None
-    hcfa: pd.DataFrame | None = None
-    centroid_by_layer: list[list[tuple[float, float]]] | None = None
-    feret_maximum_by_layer: list[list[float]] | None = None
-    pores_per_layer_mean: float | None = None
-    pores_per_layer_std: float | None = None
-    layer_max_pores: int | None = None
-    statistics: pd.DataFrame | None = None
-    afmslicer_version: str | None = None
-    # slice_max_pores: dict[str, int | float] | None = None
+    layers: npt.NDArray[np.float64] | None = Field(
+        default=None,
+        description="Heights at which slices are taken ((max - min) / layers).",
+    )
+    sliced_array: npt.NDArray[np.float64] | None = Field(
+        default=None,
+        description="Three dimensional array of ``slices`` of the original ``image``.",
+    )
+    sliced_binary: npt.NDArray[np.bool] | None = Field(
+        default=None,
+        description=(
+            "Three dimensional binary array. Each ``slice`` is dichotomised as to whether the object is present or not"
+            " in that slice based on the height range and required number of slices."
+        ),
+    )
+    sliced_segments: npt.NDArray[np.int32] | None = Field(
+        default=None,
+        description="Three dimensional array of labelled segments in each layer. A segment is a unique contiguous "
+        "region. This is a numpy masked array so small artefacts can be masked.",
+    )
+    sliced_region_properties: list[Any] | None = Field(
+        default=None, description="List of region properties (area) of each layer."
+    )
+    sliced_region_properties_clean: list[Any] | None = Field(
+        default=None,
+        description="Region properties (area) after having removed small artefacts.",
+    )
+    pores_per_layer: list[int] | None = Field(
+        default=None,
+        description="Number of pores per layer after having removed small artefacts.",
+    )
+    segment_method: str | None = Field(
+        default=None, description="Method of segmentation."
+    )
+    minimum_size: int | float | None = Field(
+        default=None,
+        description="Minimum size of objects to retain in nano-metres squared.",
+    )
+    min_height: float | None = Field(
+        default=None,
+        description="Minimum height in scan. If image has been flattened this reflects the height in the flattened"
+        "image, otherwise it is the original images maximum height.",
+    )
+    max_height: float | None = Field(
+        default=None,
+        description="Maximum height in scan. If image has been flattened this reflects the height in the flattened"
+        "image, otherwise it is the original images maximum height.",
+    )
+    slices: int | None = Field(default=None, description="Number of slices to take.")
+    full_width_half_max: tuple[int, int] | None = Field(
+        default=None,
+        description="Tuple of the layers covered by the Full Width Half Max.",
+    )
+    fig_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of objects per layer."
+    )
+    fig_log_objects_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the logarithm of objects per layer."
+    )
+    fig_area_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the area per layer."
+    )
+    fig_log_area_per_layer: tuple[plt.Figure, plt.Axes] | None = Field(
+        default=None, description="Plot of the logarithm of area per layer."
+    )
+    area_by_layer: list[list[float]] | None = Field(
+        default=None, description="List of lists of area of objects in each layer."
+    )
+    cumulative_area_by_layer: list[pd.DataFrame] | None = Field(
+        default=None, description="list of dataframe of cumulative area by layer."
+    )
+    hcfa: pd.DataFrame | None = Field(
+        default=None,
+        description="Dataframe of Half-Cumulative Fraction by Area (HCFA) for each layer.",
+    )
+    pores_per_layer_mean: float | None = Field(
+        default=None, description="Mean number of pores per layer."
+    )
+    pores_per_layer_std: float | None = Field(
+        default=None, description="Standard deviation of pores per layer."
+    )
+    layer_max_pores: int | None = Field(
+        default=None,
+        description="List of the maximum feret distance of each object within a given layer.",
+    )
+    statistics: pd.DataFrame | None = Field(
+        default=None,
+        description=(
+            "Data frame of statistics about each pore on each layer. At a bare minimum it will contain the ``area`` of"
+            "each pore."
+        ),
+    )
+
+    afmslicer_version: str | None = Field(
+        default=__version__,
+        description="AFMSlicer version the object was created using.",
+    )
+    slice_max_pores: dict[str, int | float] | None = Field(default=None, description="")
 
     def __post_init__(self) -> None:
         """
         Set attributes for the ``AFMSlice`` class on instantiation.
         """
-        self.slices = 255 if self.slices is None else self.slices
         # If no config is supplied we load the default
         if self.config is None:
             self.config = get_data(package="afmslicer", resource="default_config.yaml")
+        self.slices = (
+            self.config["slicing"]["slices"] if self.slices is None else self.slices
+        )
         if self.image is not None:
             self.min_height = (
                 np.min(self.image) if self.min_height is None else self.min_height
@@ -160,11 +174,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             if self.segment_method is None
             else self.segment_method
         )
-        self.minimum_size = (
-            self.config["slicing"]["minimum_size"]
-            if self.minimum_size is None
-            else self.minimum_size
-        )
+        self.minimum_size = None if self.minimum_size is None else self.minimum_size
         self.filename = self.image_name if self.filename is None else self.filename
         self.image_name = self.filename if self.image_name is None else self.image_name
         self.afmslicer_version = (
@@ -201,7 +211,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         # Update heights after flattening
         self.update_heights()
         # Mask each layer
-        self.sliced_mask = slicer.mask_slices(
+        self.sliced_binary = slicer.to_binary(
             stacked_array=self.sliced_array,
             slices=self.slices,
             layers=self.layers,
@@ -211,7 +221,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         logger.debug(f"[{self.filename}] : Mask created 👹")
         # Detect segments within each slice
         self.sliced_segments = slicer.segment_slices(
-            self.sliced_mask,
+            self.sliced_binary,
             method=self.segment_method,
         )
         logger.debug(f"[{self.filename}] : Slices segmented")
@@ -223,10 +233,14 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             array=self.sliced_segments, spacing=self.pixel_to_nm_scaling
         )
         logger.debug(f"[{self.filename}] : Region properties calculated")
-        # Remove small objects
-        self.config["slicing"]["minimum_size"] = 0
-        if self.config["slicing"]["minimum_size"] > 0:
-            self.sliced_segments_clean = slicer.mask_small_artefacts_all_layers(
+        # Mask small objects
+        # ns-rse : Deliberately opted to add new attributes with the suffix `_clean` rather than mask region
+        # ns-rse 2026-12-01 : Can we just reassign this to `self.sliced_segments` given we are using masks? What is the
+        # benefit of keeping a copy? None I don't think, if doing so we should then recalculate the region properties
+        # rather than clean them but that then incurs another pass over every layer and call to
+        # skimage.measure.regionprops_table() which is expensive when we have already done this once ⚖️
+        if self.minimum_size and self.minimum_size > 0:
+            self.sliced_segments = slicer.mask_small_artefacts_all_layers(
                 labelled_array=self.sliced_segments,
                 properties=self.sliced_region_properties,
                 minimum_size=self.minimum_size,
@@ -234,23 +248,37 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
             logger.debug(
                 f"[{self.filename}] : Small artefacts masked across all layers"
             )
+            self.sliced_region_properties_clean = (
+                slicer.remove_small_areas_from_region_props(
+                    sliced_region_props=self.sliced_region_properties,
+                    minimum_size=self.minimum_size,
+                )
+            )
+            logger.debug(
+                f"[{self.filename}] : Small artefacts removed from region properties"
+            )
         else:
-            self.sliced_segments_clean = self.sliced_segments
-        # ns-rse 2025-12-10 : Need to redo sliced_region_properties using "clean" version with small regions masked
-        # Calculate region properties on clean slices after removal of small objects
-        self.sliced_clean_region_properties = slicer.region_properties_by_slices(
-            array=self.sliced_segments_clean, spacing=self.pixel_to_nm_scaling
-        )
-        logger.debug(f"[{self.filename}] : Clean region properties calculated")
+            self.sliced_region_properties_clean = self.sliced_region_properties
+            logger.debug(
+                f"[{self.filename}] : Minimum size is {self.minimum_size}, small artefacts can not be masked"
+            )
+        # ns-rse 2026-12-02 - However we use the self.sliced_region_properties_clean as we want to exclude areas for
+        # small regions and avoid having to recalculate all areas.
         # Count the number of pores per layer
         self.pores_per_layer = statistics.count_pores(
-            sliced_region_properties=self.sliced_region_properties
+            sliced_region_properties=self.sliced_region_properties_clean,
+            minimum_size=self.minimum_size,
         )
+        self.statistics = statistics.create_statistics_df(
+            sliced_region_properties=self.sliced_region_properties_clean
+        )
+        self.statistics.rename(columns={"label": "pore"}, inplace=True)  # noqa: PD002
+
         logger.debug(f"[{self.filename}] : Pores per layer extracted")
         if self.config["plotting"]["plot_layers"]:
             # Plot all segmented layers
             plotting.plot_all_layers(
-                array=self.sliced_segments_clean,
+                array=self.sliced_segments,
                 img_name=self.filename,
                 outdir=self.config["output_dir"],
                 format=self.config["plotting"]["format"],
@@ -259,7 +287,7 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
         if self.config["plotting"]["plot_gif"]:
             # Create a GIF of all layers
             plotting.generate_gif(
-                sliced_segments=self.sliced_segments_clean,
+                sliced_segments=self.sliced_segments,
                 outdir=self.config["output_dir"],
                 img_name=self.filename,
                 duration=self.config["plotting"]["gif_duration"],
@@ -335,28 +363,3 @@ class AFMSlicer(TopoStats):  # type: ignore[misc]
                 log=True,
                 grid=self.config["plotting"]["grid"],
             )
-        # Centroid
-        if self.config["slicing"]["centroid"]:
-            self.centroid_by_layer = statistics.centroid_pores(
-                sliced_region_properties=self.sliced_region_properties
-            )
-        # Feret Maximum
-        if self.config["slicing"]["feret_maximum"]:
-            self.feret_maximum_by_layer = statistics.feret_diameter_maximum_pores(
-                sliced_region_properties=self.sliced_region_properties
-            )
-        self._extract_statistics()
-
-    def _extract_statistics(self) -> None:
-        """Extract statistics from the ``sliced_region_properties`` attribute."""
-        try:
-            stats = statistics.create_statistics_dictionary(
-                sliced_region_properties=self.sliced_region_properties,
-                feret_maximum=self.config["slicing"]["feret_maximum"],
-                centroid=self.config["slicing"]["centroid"],
-            )
-            self.statistics = io.dict_to_df(data=stats)
-        except AttributeError:
-            raise
-        except TypeError:  # pylint: disable=try-except-raise
-            raise

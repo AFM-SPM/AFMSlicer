@@ -197,20 +197,6 @@ def afmslicer_parser() -> arg.ArgumentParser:
         help="Minimum size in nanometres squared of objects to retain, <= minimum_area are masked & excluded.",
     )
     process_parser.add_argument(
-        "--centroid",
-        dest="slicer_centroid",
-        required=False,
-        type=bool,
-        help="Whether to calculate the centroid of pores on each slice.",
-    )
-    process_parser.add_argument(
-        "--feret-maximum",
-        dest="slicer_feret_maximum",
-        required=False,
-        type=bool,
-        help="Whether to calculate the maximum feret distance of pores on each slice.",
-    )
-    process_parser.add_argument(
         "--warnings",
         dest="warnings",
         type=bool,
@@ -347,20 +333,6 @@ def afmslicer_parser() -> arg.ArgumentParser:
         required=False,
         type=int,
         help="Minimum size in nanometres squared of objects to retain, <= minimum_area are masked & excluded.",
-    )
-    slicer_parser.add_argument(
-        "--centroid",
-        dest="centroid",
-        required=False,
-        type=bool,
-        help="Whether to calculate the centroid of pores on each slice.",
-    )
-    slicer_parser.add_argument(
-        "--feret-maximum",
-        dest="feret_maximum",
-        required=False,
-        type=bool,
-        help="Whether to calculate the maximum feret distance of pores on each slice.",
     )
     slicer_parser.set_defaults(func=run_modules.slicer)
 

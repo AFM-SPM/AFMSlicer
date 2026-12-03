@@ -13,7 +13,7 @@ import numpy.typing as npt
 import pandas as pd
 import pytest
 import yaml
-from skimage.measure import label, regionprops  # pylint: disable=no-name-in-module
+from skimage.measure import label, regionprops_table  # pylint: disable=no-name-in-module
 from topostats.classes import TopoStats
 from topostats.io import LoadScans
 
@@ -561,13 +561,6 @@ def pyramid_array_sliced_mask_segment() -> npt.NDArray[np.float64]:
 
 
 @pytest.fixture
-def pyramid_sliced_segments_clean_5() -> npt.NDArray:
-    """Sliced segments after cleaning for five layer pyramid."""
-    with np.load(RESOURCES_SLICER / "pyramid_sliced_segments_clean_5.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
 def pyramid_height_array_5(
     pyramid_array: npt.NDArray[np.int32],
 ) -> npt.NDArray[np.int32]:
@@ -594,41 +587,6 @@ def pyramid_sliced_clean_region_properties_5() -> Any:
         mode="rb",
     ) as f:
         return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_height_array_2(
-    pyramid_array: npt.NDArray[np.int32],
-) -> npt.NDArray[np.int32]:
-    """Repeated layers (n = 2) of the ``pyramid_array``."""
-    array = pyramid_array.copy()
-    return np.repeat(array[:, :, np.newaxis], 2, axis=2)
-
-
-@pytest.fixture
-def pyramid_sliced_region_properties_2() -> Any:
-    """Region properties for slices of pyramid with two layers."""
-    with Path.open(  # pylint: disable=unspecified-encoding
-        RESOURCES_SLICER / "pyramid_sliced_region_properties_2.pkl",
-        mode="rb",
-    ) as f:
-        return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_sliced_clean_region_properties_2() -> Any:
-    """Region properties for cleaned slices of pyramid with two layers."""
-    with Path.open(  # pylint: disable=unspecified-encoding
-        RESOURCES_SLICER / "pyramid_sliced_clean_region_properties_2.pkl",
-        mode="rb",
-    ) as f:
-        return pkl.load(f)
-
-
-@pytest.fixture
-def pyramid_array_volume() -> npt.NDArray[np.float64]:
-    """Array of the volume of the pyramid test object."""
-    return np.asarray([165])
 
 
 @pytest.fixture
@@ -963,13 +921,6 @@ def afmslicer_sample1_sliced_segment() -> npt.NDArray[np.float64]:
 
 
 @pytest.fixture
-def afmslicer_sample1_segments_clean() -> npt.NDArray:
-    """Sliced segments after cleaning for sample 1."""
-    with np.load(RESOURCES_SLICER / "afmslicer_sample1_segments_clean.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
 def afmslicer_sample1_region_properties() -> Any:
     """Region properties for slices of sample1."""
     with Path.open(  # pylint: disable=unspecified-encoding
@@ -1080,13 +1031,6 @@ def afmslicer_sample2_sliced_mask() -> npt.NDArray[np.int32]:
 def afmslicer_sample2_sliced_segment() -> npt.NDArray[np.float64]:
     """Sample 2 sliced."""
     with np.load(RESOURCES_SLICER / "afmslicer_sample2_sliced_segment.npz") as data:
-        return data["arr_0"]
-
-
-@pytest.fixture
-def afmslicer_sample2_segments_clean() -> npt.NDArray:
-    """Sliced segments after cleaning for sample 2."""
-    with np.load(RESOURCES_SLICER / "afmslicer_sample2_segments_clean.npz") as data:
         return data["arr_0"]
 
 
@@ -1254,20 +1198,33 @@ def fixture_small_artefacts_labelled(
     return label(small_artefacts_array)
 
 
+@pytest.fixture(name="small_artefacts_labelled_masked_array")
+def fixture_small_artefacts_labelled_masked_array(
+    small_artefacts_labelled: npt.NDArray[np.int32],
+) -> npt.NDArray[np.int32]:
+    """Masked array."""
+    return np.ma.MaskedArray(
+        small_artefacts_labelled, mask=np.zeros_like(small_artefacts_labelled)
+    )
+
+
 @pytest.fixture(name="small_artefacts_region_properties")
 def fixture_small_artefacts_region_properties(
     small_artefacts_labelled: npt.NDArray[np.int32],
 ) -> Any:
     """Region properties for ``small_artefacts_array``."""
-    return regionprops(small_artefacts_labelled)
+    return regionprops_table(small_artefacts_labelled, properties=["label", "area"])
 
 
 @pytest.fixture
-def small_artefacts_layered(
-    small_artefacts_labelled: npt.NDArray[np.int32],
+def small_artefacts_layered_mask(
+    small_artefacts_labelled_masked_array: npt.NDArray[np.int32],
 ) -> npt.NDArray[np.int32]:
-    """Three-dimensional array of labelled layers (both are identical)."""
-    return np.stack((small_artefacts_labelled, small_artefacts_labelled), axis=2)
+    """Three dimensional masked array of small artefacts."""
+    return np.stack(
+        (small_artefacts_labelled_masked_array, small_artefacts_labelled_masked_array),
+        axis=2,
+    )
 
 
 @pytest.fixture
