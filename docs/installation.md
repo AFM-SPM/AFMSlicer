@@ -143,6 +143,18 @@ development versions of its dependency [TopoStats][topostats]. The steps involve
 are slightly more involved but are described below and require that you install and use [uv][uvdocs] to set things up
 (see above for a brief overview).
 
+<!-- markdownlint-disable MD046 -->
+!!! warning "Git"
+
+    If you are using Windows it is possible that you won't have Git installed and will have to install it yourself. A
+    installed can be downloaded from [here](https://git-scm.com/install/windows) and selecting the default options
+    highlighted during the install phase will be sufficient. **NB** After installation has completed you may have to
+    restart PowerShell for the `git` command to be available.
+
+    This is not usually a problem under GNU/Linux or OSX which typically have Git bundled already. If however `git` is
+    not available install it using your systems package manager.
+<!-- markdownlint-enable MD046 -->
+
 #### Cloning Repositories
 
 The following repositories need cloning.
