@@ -4,6 +4,13 @@ There are two different ways of using AFMSlicer to process images, the Command L
 batch processing of multiple images in parallel or a Graphical User Interface (GUI) built in Napari. This page describes
 how to use the command line version of AFMSlicer, for details of using the Napari GUI see the [Napari](napari.md) page.
 
+<!-- markdownlint-disable MD046 -->
+!!! tip "Network Drives"
+
+    It is strongly recommended that you process images from your computers local drive and not from networked drives
+    because of the latency overhead incurred when reading and writing across networks.
+<!-- markdownlint-enable MD046 -->
+
 ## Data
 
 You should place your raw AFM images as exported from the scanning machine in a directory to be processed where the

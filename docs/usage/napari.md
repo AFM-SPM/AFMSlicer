@@ -110,6 +110,13 @@ A typical workflow will involve...
 
 ### Opening Files
 
+<!-- markdownlint-disable MD046 -->
+!!! tip "Network Drives"
+
+    It is strongly recommended that you process images from your computers local drive and not from networked drives
+    because of the latency overhead incurred when reading and writing across networks.
+<!-- markdownlint-enable MD046 -->
+
 Open files using the menu item `File > Open File(s)` (accessible via the shortcut `Ctrl + O`). You can select more than
 one image a time to be loaded, each will be listed on the left as its own "Layer".
 
@@ -139,7 +146,15 @@ whether a given layer is shown by clicking on the "eye" icon next to it in the _
 
 <!-- markdownlint-enable MD046 -->
 
-### Filtering
+### Filtering (aka Flattening)
+
+<!-- markdownlint-disable MD046 -->
+!!! tip "Cropping First"
+
+    Sometimes you will want to crop your images _before_ filtering/flattening them. This is perfectly fine and you are
+    free to do so, see the next section on [cropping](napari.md#cropping) for details of this, crop your images then
+    return to this section to perform filtering.
+<!-- markdownlint-enable MD046 -->
 
 The parameters for filtering can be configured easily from the _Filter_ widget.
 
