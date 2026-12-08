@@ -77,6 +77,16 @@ You can now activate the environment and check that your are using the `python` 
     Python 3.11.13
     ```
 
+    !!! tip "`direnv`"
+
+        GNU/Linux and OSX users may want to consider using [dirnev](https://direnv.net) to automate activation of virtual
+        environments on navigation to the `AFMSlicer` directory. Add the following to `.envrc` to activate the environment
+        from within the `AFMSlicer` directory and grant `direnv` the ability to be activated in this directory.
+
+        ```shell
+        echo "#!/bin/bash\nsource .venv/bin/activate" > .envrc
+        direnv allow
+        ```
 === "Windows"
 
     ``` shell
@@ -84,6 +94,7 @@ You can now activate the environment and check that your are using the `python` 
     where python
     python --version
     ```
+
     You should see output similar to the following although the first line will depend on your operating system and the
     path where you created the `afm_slicing` programme.
 
@@ -92,16 +103,11 @@ You can now activate the environment and check that your are using the `python` 
     Python 3.11.13
     ```
 
-!!! tip "`direnv`"
+    !!! warning "PowerShell"
 
-    GNU/Linux and OSX users may want to consider using [dirnev](https://direnv.net) to automate activation of virtual
-    environments on navigation to the `AFMSlicer` directory. Add the following to `.envrc` to activate the environment
-    from within the `AFMSlicer` directory and grant `direnv` the ability to be activated in this directory.
+        If you are using PowerShell you should use the `Get-Command python` or `where.exe python` instead of `where
+        python`
 
-    ```shell
-    echo "#!/bin/bash\nsource .venv/bin/activate" > .envrc
-    direnv allow
-    ```
 <!-- markdownlint-disable MD046 -->
 
 ## Installing AFMSlicer/Napari plugin
