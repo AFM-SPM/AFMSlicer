@@ -40,6 +40,13 @@ Command line options should be self-explanatory.
 
 ## Processing
 
+<!-- markdownlint-disable MD046 -->
+!!! tip "Network Drives"
+
+    It is strongly recommended that you process images from your computers local drive and not from networked drives
+    because of the latency overhead incurred when reading and writing across networks.
+<!-- markdownlint-enable MD046 -->
+
 The most common step is to batch process each image from end-to-end. This involves...
 
 - identifying all files with the given extension (default is `.spm`).

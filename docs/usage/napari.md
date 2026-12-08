@@ -110,6 +110,13 @@ A typical workflow will involve...
 
 ### Opening Files
 
+<!-- markdownlint-disable MD046 -->
+!!! tip "Network Drives"
+
+    It is strongly recommended that you process images from your computers local drive and not from networked drives
+    because of the latency overhead incurred when reading and writing across networks.
+<!-- markdownlint-enable MD046 -->
+
 Open files using the menu item `File > Open File(s)` (accessible via the shortcut `Ctrl + O`). You can select more than
 one image a time to be loaded, each will be listed on the left as its own "Layer".
 
