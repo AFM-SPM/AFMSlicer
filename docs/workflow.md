@@ -37,7 +37,7 @@ title: AFMSlicer Detailed
 config:
   theme: 'dark'
 ---
-flowchart LR
+flowchart TD
 
 Loading("`**TopoStats.LoadScan** (**AFMReader**)
           Load scans for processing (read metadata)`")
@@ -109,6 +109,8 @@ end
 
 ```mermaid
 
+flowchart TD
+
 CheckFlattened("`Check for flattened image, if none use original.`")
 SlicerSlicer("`**slicer.slicer()**
                   Duplicate layers`")
@@ -150,7 +152,6 @@ CSVCumulativeArea["`**cumulative_area.csv**`"]
 CSVHCFA["`**hcfa.csv**`"]
 CSVStatistics["`**statistics.csv**`"]
 
-flowchart TD
     CheckFlattened -->|If none use original| SlicerSlicer
     SlicerSlicer --> SlicerToBinary
     SlicerToBinary --> SlicerSegmentSlices
