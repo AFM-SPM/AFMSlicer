@@ -1,7 +1,7 @@
 """
-Copyright (c) 2025 Neil Shephard. All rights reserved.
+AFMSlicer: Package for slicing AFM images of bacterial cell walls.
 
-AFMSlicer: Package for slicing AFM images.
+Copyright (c) 2026 Laia Pasquina-Lemonche. All rights reserved.
 """
 
 from __future__ import annotations

@@ -9,6 +9,12 @@ copyright = "Copyright &copy; 2026 "
 repo_url = "https://github.com/AFM-SPM/AFMSlicer"
 repo_name = "AFM-SPM/AFMSlicer"
 edit_uri = "edit/main/docs/"
+extra_css = [
+  "stylesheets/extra.css",
+]
+extra_javascript = [
+  "javascripts/extra.js",
+]
 
 nav = [
   { "Overview" = "index.md" },
