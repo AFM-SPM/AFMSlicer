@@ -146,7 +146,15 @@ whether a given layer is shown by clicking on the "eye" icon next to it in the _
 
 <!-- markdownlint-enable MD046 -->
 
-### Filtering
+### Filtering (aka Flattening)
+
+<!-- markdownlint-disable MD046 -->
+!!! tip "Cropping First"
+
+    Sometimes you will want to crop your images _before_ filtering/flattening them. This is perfectly fine and you are
+    free to do so, see the next section on [cropping](napari.md#cropping) for details of this, crop your images then
+    return to this section to perform filtering.
+<!-- markdownlint-enable MD046 -->
 
 The parameters for filtering can be configured easily from the _Filter_ widget.
 
