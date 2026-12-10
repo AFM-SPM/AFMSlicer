@@ -80,16 +80,16 @@ Each of the widgets appears on the right-hand side of Napari.
 
 #### ...with AFMSlicer Widgets
 
-You can automatically load the Napari AFMSlicer plugin with the `-w napari-afmslicer` flag and load all widgets too with
-the `__all__` option (see `napari --help` for more details)...
+Napari allows you to use the `-w <plugin> <widget>` option to launch it with widgets already loaded. You can therefore
+use the following to launch Napari with the necessary _Crop Region(s)_ widget and all AFMSlicer widgets loaded.
 
 ``` shell
-napari -w napari-afmslicer __all__
+napari -w napari-crop "Crop Region(s)" -w napari-afmslicer __all__
 ```
 
-Napari will start and the AFMSlicer widgets will be on the right-hand side. Unlike launching the widgets from the
-_Plugins_ menu they are tabbed and the tabs appear at the bottom with the active tab highlighted, allowing you to switch
-between the _Filtering_, _Slicing_ and _3D Viewer_ AFMSlicer widgets.
+Napari will start and the _Crop Region(s)_  and _AFMSlicer_ widgets will be on the right-hand side. Unlike launching the
+widgets from the _Plugins_ menu they are tabbed and the tabs appear at the bottom with the active tab highlighted,
+allowing you to switch between the _Filtering_, _Slicing_ and _3D Viewer_ AFMSlicer widgets.
 
 ![Screenshot of napari with the filter, slicing and 3D viewer plugins loaded as tabs.](napari/napari_main.png)
 
